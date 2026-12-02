@@ -108,8 +108,31 @@ def load(code, mode, today):
     return prepare(df)
 
 
+LISTING_CACHE = ("https://raw.githubusercontent.com/FinanceData/fdr_krx_data_cache/"
+                 "refs/heads/master/data/listing/krx/{}.csv")
+
+
+def cached_listing():
+    """fdr.StockListing 이 당일 캐시 파일(404)이 아직 없어 실패할 때, 가장 최근 날짜 캐시를 쓴다."""
+    today = datetime.now(KST).date()
+    for back in range(0, 15):
+        day = (today - timedelta(days=back)).isoformat()
+        try:
+            df = pd.read_csv(LISTING_CACHE.format(day), index_col=0,
+                             dtype={"Code": str, "Dept": str, "ChangeCode": str, "MarketId": str})
+        except Exception:
+            continue
+        print(f"종목 목록: {day} 캐시 사용", file=sys.stderr)
+        return df.reset_index(drop=True)
+    raise RuntimeError("KRX 종목 목록을 가져오지 못했습니다")
+
+
 def universe():
-    df = fdr.StockListing("KRX")
+    try:
+        df = fdr.StockListing("KRX")
+    except Exception as e:
+        print(f"fdr.StockListing 실패: {e}", file=sys.stderr)
+        df = cached_listing()
     df = df[df["Market"].isin(["KOSPI", "KOSDAQ", "KOSDAQ GLOBAL"])]
     df = df[df["Code"].str.endswith("0")]
     df = df[~df["Name"].str.contains("스팩|리츠")]
