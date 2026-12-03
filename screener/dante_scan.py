@@ -10,6 +10,14 @@ docs/dante_technique.md 의 5대 기법을 마지막 확정 봉에서 새로 성
                60·112·224선 위 3% 안쪽 지지 자리에서만 인정
 수치는 영상에서 확정된 값이 아니라 판정용 근사다. 마지막 봉은 네이버 실시간 KRX 정규장 OHLCV 로 교정한다.
 
+RSI 보조 근거 (불단왕 ep5 요약, 2026-12-03 justin 요청): 기법 성립 종목에만 붙이는 경고등이고 종목 선정에는 쓰지 않는다.
+  일봉 RSI14(Wilder). 과매수 1단계 70↑·2단계 80↑, 과매도 1단계 30↓·2단계 20↓ (영상 기준 비공개라 일반값으로 정함)
+  상승 다이버전스: 최근 10봉 저점이 이전 11~60봉 저점보다 낮은데 그 자리 RSI 는 더 높음
+  하락 다이버전스(불 트랩 주의): 오늘 60봉 신고가인데 RSI 는 이전 고점 RSI 보다 낮음
+  베어 트랩: 최근 5봉 안에 직전 60봉 저점을 깼다가 종가로 회복
+  겹침: 거래량 2배↑, 최근 3봉 긴 아래꼬리(몸통 2배↑, 저가 대비 3%↑), 120봉 매물대(가격대별 거래량 최대 구간) 3% 안
+  시간 기준: 일봉 신호라 5거래일 안에 신호일 고가를 종가로 넘지 못하면 실패로 본다 (가격 기준과 함께)
+
 출력: reports/dante/latest.json  ({"mode", "asof", "message", "hits"})
 사용: python screener/dante_scan.py am|pm
      python screener/dante_scan.py backtest 일수 종목명...
@@ -98,11 +106,66 @@ def signals(df, i):
     return out, round(float(vol_x), 1)
 
 
+def rsi(close, n=14):
+    d = close.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    dn = (-d).clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - 100 / (1 + up / dn.replace(0, float("nan")))
+
+
+def rsi_note(df, i, vol_x):
+    """기법 성립 봉의 RSI 보조 근거. (문구, 점수) — 점수는 겹치는 근거 수 - 경고 수."""
+    r = rsi(df["Close"].iloc[:i + 1])
+    now = float(r.iloc[-1])
+    parts, score = [], 0
+    stage = ("과매수 2단계" if now >= 80 else "과매수 1단계" if now >= 70 else
+             "과매도 2단계" if now <= 20 else "과매도 1단계" if now <= 30 else "")
+    parts.append(f"RSI {now:.0f}" + (f"({stage})" if stage else ""))
+    if now >= 80:
+        score -= 1
+    lo, hi, cl = df["Low"].iloc[:i + 1], df["High"].iloc[:i + 1], df["Close"].iloc[:i + 1]
+    if i >= 61:
+        rec, old = lo.iloc[-10:], lo.iloc[-60:-10]
+        if rec.min() < old.min() and r.loc[rec.idxmin()] > r.loc[old.idxmin()]:
+            parts.append("상승 다이버전스")
+            score += 1
+        prev = hi.iloc[-60:-5]
+        if hi.iloc[-1] >= hi.iloc[-60:].max() and now < r.loc[prev.idxmax()]:
+            parts.append("하락 다이버전스(불 트랩 주의)")
+            score -= 1
+        base = lo.iloc[-65:-5].min()
+        if lo.iloc[-5:].min() < base < cl.iloc[-1]:
+            parts.append("베어 트랩(전저점 이탈 후 회복)")
+            score += 1
+    extra = []
+    if vol_x >= 2:
+        extra.append(f"거래량 {vol_x}배")
+    w = df.iloc[max(0, i - 2):i + 1]
+    body = (w["Close"] - w["Open"]).abs()
+    tail = w[["Open", "Close"]].min(axis=1) - w["Low"]
+    if ((tail >= 2 * body) & (tail >= w["Low"] * 0.03)).any():
+        extra.append("긴 아래꼬리")
+    v = df.iloc[max(0, i - 119):i + 1]
+    bins = pd.cut(v["Close"], 20)
+    shelf = v.groupby(bins, observed=True)["Volume"].sum().idxmax().mid
+    if abs(df["Close"].iloc[i] - shelf) <= shelf * 0.03:
+        extra.append(f"매물대 {shelf:,.0f}")
+    if extra:
+        parts.append("겹침: " + "·".join(extra))
+        score += len(extra)
+    return ", ".join(parts), score
+
+
 def fmt_hit(h):
     head = f"• {h['name']} {h['close']:,} ({h['chg']:+.1f}%, 거래량 {h['vol_x']}배) {' + '.join(s[0] for s in h['sig'])}"
     body = [f"  {name}: {why}" for name, why, _ in h["sig"]]
     fails = list(dict.fromkeys(f for _, _, f in h["sig"]))
-    return "\n".join([head] + body + [f"  실패 기준: {', '.join(fails)}"])
+    lines = [head] + body
+    if h.get("rsi"):
+        lines.append(f"  RSI 보조: {h['rsi']}")
+    if h.get("time_high"):
+        fails.append(f"5거래일 안에 종가가 신호일 고가 {h['time_high']:,} 못 넘김")
+    return "\n".join(lines + [f"  실패 기준: {', '.join(fails)}"])
 
 
 def main(mode):
@@ -124,10 +187,11 @@ def main(mode):
             sig, vol_x = signals(df, i)
             if not sig:
                 return str(df.index[i].date()), None
+            note, score = rsi_note(df, i, vol_x)
             return str(df.index[i].date()), {
                 "name": r["Name"], "code": r["Code"], "mine": is_mine, "close": int(df["Close"].iloc[i]),
                 "chg": round(float(df["chg"].iloc[i]), 1), "vol_x": vol_x, "val20_eok": round(val20 / 1e8),
-                "sig": sig}
+                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i])}
         except Exception as e:
             print(f"{r['Name']} failed: {e!r}", file=sys.stderr)
             return None
@@ -137,7 +201,7 @@ def main(mode):
     asof = max(d for d, _ in res)
     hits = [h for d, h in res if h and d == asof]
     order = {"밥그릇 3번": 0, "112·224": 1, "지분": 2, "역매공파": 3, "256": 4, "오돌이": 5}
-    key = lambda h: (-len(h["sig"]), min(order[s[0]] for s in h["sig"]), -h["vol_x"])
+    key = lambda h: (-len(h["sig"]), min(order[s[0]] for s in h["sig"]), -h["rsi_score"], -h["vol_x"])
     my = sorted([h for h in hits if h["mine"]], key=key)
     mk = sorted([h for h in hits if not h["mine"]], key=key)
 
