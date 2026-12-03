@@ -233,8 +233,37 @@ def backtest(days, names):
                       + " / ".join(f"{a} - {b}" for a, b, _ in sig))
 
 
+DIAG = {"396300": "HT로보틱스", "477850": "마키나락스", "439960": "코스모로보틱스", "056360": "코위버"}
+
+
+def diag():
+    """특정 종목이 최근 10봉 동안 왜 안 걸렸는지 reports/dante/diag.txt 에 남긴다."""
+    today = datetime.now(KST).date()
+    out = []
+    for code, name in DIAG.items():
+        df = load(code, "pm", today)
+        n = len(df)
+        val20 = float((df["Close"] * df["Volume"]).iloc[-20:].mean()) / 1e8
+        out.append(f"## {name} {code} 봉수 {n} (120 미만이면 제외), 20일 평균 거래대금 {val20:.0f}억 (하한 10억)")
+        for i in range(max(2, n - 10), n):
+            t = df.iloc[i]
+            sig, vx = signals(df, i) if n >= 62 else ([], 0)
+            note = rsi_note(df, i, float(t["Volume"] / df["VMA20"].iloc[i - 1]))[0] if n >= 20 else ""
+            ma = " ".join(f"MA{k} {t[f'MA{k}']:,.0f}" if pd.notna(t[f"MA{k}"]) else f"MA{k} -" for k in [5, 20, 60, 112, 224])
+            out.append(f"{df.index[i].date()} 종가 {t['Close']:,.0f} ({t['chg']:+.1f}%) 고 {t['High']:,.0f} 저 {t['Low']:,.0f} "
+                       f"거래량 {t['Volume'] / df['VMA20'].iloc[i - 1]:.1f}배 | {ma} | {note} | "
+                       + (" / ".join(f"{a}: {b}" for a, b, _ in sig) or "기법 없음"))
+        hi = df["High"].max()
+        out.append(f"상장 후(또는 800일) 최고가 {hi:,.0f} {df['High'].idxmax().date()}, 최저가 {df['Low'].min():,.0f} {df['Low'].idxmin().date()}")
+    path = ROOT / "reports" / "dante" / "diag.txt"
+    path.write_text("\n".join(out), encoding="utf-8")
+    print("\n".join(out))
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "backtest":
+    if len(sys.argv) > 1 and sys.argv[1] == "diag":
+        diag()
+    elif len(sys.argv) > 1 and sys.argv[1] == "backtest":
         backtest(int(sys.argv[2]), sys.argv[3:])
     else:
         main(sys.argv[1] if len(sys.argv) > 1 else "pm")
