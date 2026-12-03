@@ -47,6 +47,35 @@ MIN_VALUE_MINE = 3e8    # 관심종목 20일 평균 거래대금 하한
 MIN_VALUE_MARKET = 10e8  # 관심종목 밖 하한
 MARKET_MAX = 12          # 관심종목 밖은 기법 수·거래량 순으로 이만큼만
 REBOUND_MAX = 8          # 바닥 반등 참고 최대 개수
+BEST_MAX = 8             # 아침 알림 베스트 개수 (2026-12-04 justin 요청)
+# 하락 추세가 전환되는 자리에 가중치. 밥그릇 3번·역매공파는 바닥에서 추세가 꺾이는 자리, 256 은 전환 초입,
+# 112·224·지분은 회복 확인, 오돌이는 눌림.
+TURN_W = {"밥그릇 3번": 3, "역매공파": 3, "256": 2, "112·224": 1, "지분": 1, "오돌이": 0}
+REBOUND_W = 2.5
+
+
+def best_score(h):
+    """아침 베스트 순위 점수: 추세 전환 가중치 + 겹친 기법·RSI 근거 - 과열."""
+    if h["sig"]:
+        names = [x[0] for x in h["sig"]]
+        sc = max(TURN_W[n] for n in names) + 0.5 * (len(names) - 1) + 0.5 * h["rsi_score"]
+        note = h["rsi"]
+    else:
+        r = h["rebound"]
+        sc = REBOUND_W + 0.5 * (len(r["trig"]) - 1) + 0.5 * r["rsi_score"]
+        note = r["rsi"]
+        m = re.search(r"바닥 대비 \+(\d+)%", r["why"])
+        if m and int(m.group(1)) > 60:
+            sc -= 1  # 바닥에서 이미 많이 오름
+    m = re.search(r"RSI (\d+)", note or "")
+    if m and int(m.group(1)) >= 75:
+        sc -= 1  # 과열: 전환 자리라기보다 추격
+    p = h.get("plan")
+    if p and (p["target"] - p["entry"]) < (p["entry"] - p["stop"]):
+        sc -= 0.5  # 손익비 1 미만
+    if h["mine"]:
+        sc += 0.5
+    return round(sc, 2)
 
 
 def crossed_up(df, i, col):
@@ -294,15 +323,24 @@ def main(mode):
         more = f" (상위 {MARKET_MAX}개, 전체 {len(mk)}개)" if len(mk) > MARKET_MAX else ""
         lines.append("관심종목 밖" + more)
         lines += [fmt_hit(h) for h in mk[:MARKET_MAX]]
-    if mode == "am" and rebs:
-        more = f" (상위 {REBOUND_MAX}개, 전체 {len(rebs)}개)" if len(rebs) > REBOUND_MAX else ""
-        lines.append("바닥 반등 참고 (단테 기법 아님)" + more)
-        lines += [fmt_rebound(h) for h in rebs[:REBOUND_MAX]]
+    if mode == "am":
+        pool = sorted(hits + rebs, key=lambda h: (-best_score(h), -h["vol_x"]))
+        best = pool[:BEST_MAX]
+        for h in best:
+            h["best_score"] = best_score(h)
+        lines = [lines[0].replace("단테 기법 발굴", f"단테 베스트 {len(best)}").replace("종목 확인)", f"종목 중 후보 {len(pool)}개, 추세 전환 자리 우선)")]
+        if not best:
+            lines.append("새로 성립한 기법·바닥 반등 없음")
+        for k, h in enumerate(best, 1):
+            txt = fmt_hit(h) if h["sig"] else fmt_rebound(h).replace(" + ".join(h["rebound"]["trig"]), "바닥 반등: " + " + ".join(h["rebound"]["trig"]), 1)
+            lines.append(txt.replace("• ", f"{k}. " + ("★" if h["mine"] else ""), 1))
 
     out = ROOT / "reports" / "dante"
     out.mkdir(parents=True, exist_ok=True)
     data = {"mode": mode, "asof": asof, "generated": now.isoformat(timespec="minutes"), "message": "\n".join(lines),
             "checked": len(res), "hits": my + mk, "rebounds": rebs}
+    if mode == "am":
+        data["best"] = best
     (out / "latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(data["message"])
 

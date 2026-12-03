@@ -62,7 +62,7 @@ def box(h, reb=False):
     e = p["entry"]
     if reb:
         r = h["rebound"]
-        kind, why = "바닥 반등(참고)", [" + ".join(r["trig"]), r["why"]]
+        kind, why = "바닥 반등", [" + ".join(r["trig"]), r["why"]]
     else:
         kind, why = "+".join(s[0] for s in h["sig"]), [f"{n}: {w}" for n, w, _ in h["sig"]]
     title = ("★ " if h["mine"] else "") + f"{h['name']} · {kind}"
@@ -82,18 +82,30 @@ def box(h, reb=False):
 
 def boxes(topic, d):
     label = {"am": "아침", "pm": "장마감"}.get(d["mode"], d["mode"])
-    hits = d["hits"]
-    mine = [h for h in hits if h["mine"]]
-    mk = [h for h in hits if not h["mine"]][:MARKET_MAX]
-    rebs = d.get("rebounds", [])[:REBOUND_MAX] if d["mode"] == "am" else []
-    items = [box(h) + (4 if h["mine"] else 3,) for h in mine + mk] + [box(h, True) + (2,) for h in rebs]
+    if "best" in d:  # 아침: 추세 전환 가중 베스트 N개만
+        seq = d["best"]
+        items = []
+        for k, h in enumerate(seq, 1):
+            t, b = box(h, not h["sig"])
+            items.append((f"{k}. {t}", b, 4 if k <= 3 else 3))
+        mine, mk, rebs = [h for h in seq if h["mine"]], [h for h in seq if not h["mine"]], []
+    else:
+        hits = d["hits"]
+        mine = [h for h in hits if h["mine"]]
+        mk = [h for h in hits if not h["mine"]][:MARKET_MAX]
+        rebs = d.get("rebounds", [])[:REBOUND_MAX] if d["mode"] == "am" else []
+        seq = mine + mk + rebs
+        items = [box(h) + (4 if h["mine"] else 3,) for h in mine + mk] + [box(h, True) + (2,) for h in rebs]
     # 알림 목록은 최신이 위로 오므로 순위 낮은 것부터 보내고 요약을 마지막에 보낸다.
-    for (title, body, prio), h in reversed(list(zip(items, mine + mk + rebs))):
+    for (title, body, prio), h in reversed(list(zip(items, seq))):
         send(topic, title, body, prio, ["chart_with_upwards_trend"] if prio >= 3 else ["mag"],
              f"https://m.stock.naver.com/domestic/stock/{h['code']}/total")
     date = d["asof"][5:].replace("-", "/")
-    summary = (f"관심종목 {len(mine)}개 · 관심 밖 {len(mk)}개" + (f" · 바닥 반등 {len(rebs)}개" if rebs else "")
-               + f"\n{d['checked']}종목 확인. 종목별 알림을 눌러 보세요.")
+    if "best" in d:
+        head = f"베스트 {len(seq)}개 (추세 전환 자리 우선, ★ 관심종목 {len(mine)}개)"
+    else:
+        head = f"관심종목 {len(mine)}개 · 관심 밖 {len(mk)}개" + (f" · 바닥 반등 {len(rebs)}개" if rebs else "")
+    summary = head + f"\n{d['checked']}종목 확인. 종목별 알림을 눌러 보세요."
     send(topic, f"[{label}] 단테 {date} 종가 기준", summary if items else "새로 성립한 기법 없음", 3, ["bell"])
 
 
