@@ -29,6 +29,7 @@ RSI 보조 근거 (불단왕 ep5 요약, 2026-12-03 justin 요청): 기법 성�
      python screener/dante_scan.py backtest 일수 종목명...
 """
 import json
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -194,6 +195,34 @@ def rebound(df, i, vol_x):
             "fail": f"오늘 저가 {t['Low']:,.0f} 이탈"}
 
 
+def plan(df, i, fails):
+    """ntfy 상자용 진입·손절·익절. 진입=신호일 종가, 손절=기법 실패 기준 중 종가 아래 가장 가까운 가격,
+    익절=종가 +3% 위의 가장 가까운 저항(112·224선, 120일 고점, 240봉 매물대), 없거나 +40% 넘으면 손익비 2:1."""
+    t = df.iloc[i]
+    entry = float(t["Close"])
+    lv = []
+    for f in fails:
+        nums = re.findall(r"\d[\d,]*", f)
+        if nums:
+            x = float(nums[-1].replace(",", ""))
+            if x < entry:
+                why = f.replace(nums[-1], "").replace("종가 ", "").replace("  ", " ").strip()
+                lv.append((x, why))
+    stop, stop_why = max(lv) if lv else (float(t["Low"]), "신호일 저가 이탈")
+    res = []
+    for n in [112, 224]:
+        if pd.notna(t[f"MA{n}"]):
+            res.append((float(t[f"MA{n}"]), f"{n}선"))
+    res.append((float(df["High"].iloc[max(0, i - 120):max(1, i - 4)].max()), "120일 고점"))
+    v = df.iloc[max(0, i - 239):i + 1]
+    prof = v.groupby(pd.cut(v["Close"], 20), observed=True)["Volume"].sum()
+    res += [(b.mid, "매물대") for b, vol in prof.items() if vol >= prof.max() * 0.6]
+    up = sorted(r for r in res if entry * 1.03 < r[0] <= entry * 1.4)
+    tgt, tgt_why = up[0] if up else (entry + 2 * (entry - stop), "손익비 2:1")
+    return {"entry": int(entry), "stop": int(round(stop)), "stop_why": stop_why,
+            "target": int(round(tgt)), "target_why": tgt_why}
+
+
 def fmt_rebound(h):
     r = h["rebound"]
     return "\n".join([f"• {h['name']} {h['close']:,} ({h['chg']:+.1f}%, 거래량 {h['vol_x']}배) {' + '.join(r['trig'])}",
@@ -236,10 +265,11 @@ def main(mode):
             if not sig and not reb:
                 return str(df.index[i].date()), None
             note, score = rsi_note(df, i, vol_x) if sig else ("", 0)
+            box = plan(df, i, [f for *_, f in sig] if sig else [])
             return str(df.index[i].date()), {
                 "name": r["Name"], "code": r["Code"], "mine": is_mine, "close": int(df["Close"].iloc[i]),
                 "chg": round(float(df["chg"].iloc[i]), 1), "vol_x": vol_x, "val20_eok": round(val20 / 1e8),
-                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i]), "rebound": reb}
+                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i]), "rebound": reb, "plan": box}
         except Exception as e:
             print(f"{r['Name']} failed: {e!r}", file=sys.stderr)
             return None

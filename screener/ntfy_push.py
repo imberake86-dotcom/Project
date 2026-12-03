@@ -22,8 +22,13 @@ def chunks(text):
     return out + [cur] if cur else out
 
 
-def send(topic, title, body, prio=4):
-    data = json.dumps({"topic": topic, "title": title, "message": body, "priority": prio}).encode()
+def send(topic, title, body, prio=4, tags=None, click=None):
+    m = {"topic": topic, "title": title, "message": body, "priority": prio}
+    if tags:
+        m["tags"] = tags
+    if click:
+        m["click"] = click
+    data = json.dumps(m).encode()
     req = urllib.request.Request("https://ntfy.sh", data=data, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=20) as r:
         print("sent", title, r.status)
@@ -35,11 +40,61 @@ def main():
         send(topic, "단테 알림 시험", "ntfy 연결 시험입니다. 이 알림이 보이면 아침·장마감 알림도 여기로 옵니다.", 3)
         return
     d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "reports/dante/latest.json", encoding="utf-8"))
+    if all(h.get("plan") for h in d.get("hits", []) + d.get("rebounds", [])):
+        return boxes(topic, d)
     msg = d["message"].strip()
     title = msg.split("\n", 1)[0]
     parts = chunks(msg.split("\n", 1)[1] if "\n" in msg else msg)
     for k, p in enumerate(parts, 1):
         send(topic, title + (f" ({k}/{len(parts)})" if len(parts) > 1 else ""), p)
+
+
+MARKET_MAX, REBOUND_MAX = 12, 8
+
+
+def pct(a, b):
+    return f"{(a / b - 1) * 100:+.1f}%"
+
+
+def box(h, reb=False):
+    """종목 하나 = 알림 하나. 제목에 종목·기법, 본문은 진입/손절/익절 고정 칸 + 이유."""
+    p = h["plan"]
+    e = p["entry"]
+    if reb:
+        r = h["rebound"]
+        kind, why = "바닥 반등(참고)", [" + ".join(r["trig"]), r["why"]]
+    else:
+        kind, why = "+".join(s[0] for s in h["sig"]), [f"{n}: {w}" for n, w, _ in h["sig"]]
+    title = ("★ " if h["mine"] else "") + f"{h['name']} · {kind}"
+    rr = (p["target"] - e) / max(e - p["stop"], 1)
+    lines = [f"진입  {e:,}  신호일 종가 ({h['chg']:+.1f}%)",
+             f"손절  {p['stop']:,}  {pct(p['stop'], e)}  {p['stop_why']}",
+             f"익절  {p['target']:,}  {pct(p['target'], e)}  {p['target_why']}",
+             f"손익비 1 : {rr:.1f}",
+             "━━━━━━━━━━━━",
+             "이유"] + [f"· {w}" for w in why]
+    rsi = h["rebound"]["rsi"] if reb else h.get("rsi")
+    if rsi:
+        lines.append(f"· {rsi}")
+    lines.append(f"· 5거래일 안에 종가 {h['time_high']:,} 못 넘으면 실패")
+    return title, "\n".join(lines)
+
+
+def boxes(topic, d):
+    label = {"am": "아침", "pm": "장마감"}.get(d["mode"], d["mode"])
+    hits = d["hits"]
+    mine = [h for h in hits if h["mine"]]
+    mk = [h for h in hits if not h["mine"]][:MARKET_MAX]
+    rebs = d.get("rebounds", [])[:REBOUND_MAX] if d["mode"] == "am" else []
+    items = [box(h) + (4 if h["mine"] else 3,) for h in mine + mk] + [box(h, True) + (2,) for h in rebs]
+    # 알림 목록은 최신이 위로 오므로 순위 낮은 것부터 보내고 요약을 마지막에 보낸다.
+    for (title, body, prio), h in reversed(list(zip(items, mine + mk + rebs))):
+        send(topic, title, body, prio, ["chart_with_upwards_trend"] if prio >= 3 else ["mag"],
+             f"https://m.stock.naver.com/domestic/stock/{h['code']}/total")
+    date = d["asof"][5:].replace("-", "/")
+    summary = (f"관심종목 {len(mine)}개 · 관심 밖 {len(mk)}개" + (f" · 바닥 반등 {len(rebs)}개" if rebs else "")
+               + f"\n{d['checked']}종목 확인. 종목별 알림을 눌러 보세요.")
+    send(topic, f"[{label}] 단테 {date} 종가 기준", summary if items else "새로 성립한 기법 없음", 3, ["bell"])
 
 
 if __name__ == "__main__":
