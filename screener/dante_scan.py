@@ -18,6 +18,12 @@ RSI 보조 근거 (불단왕 ep5 요약, 2026-12-03 justin 요청): 기법 성�
   겹침: 거래량 2배↑, 최근 3봉 긴 아래꼬리(몸통 2배↑, 저가 대비 3%↑), 120봉 매물대(가격대별 거래량 최대 구간) 3% 안
   시간 기준: 일봉 신호라 5거래일 안에 신호일 고가를 종가로 넘지 못하면 실패로 본다 (가격 기준과 함께)
 
+바닥 반등 참고 (2026-12-03 justin 요청, 아침 알림에만): 단테 기법이 아니라 깊은 조정 뒤 첫 반등 신호.
+  조건  최근 240봉 고점 → 최근 30봉 바닥 -40%↓ (224선 없는 신규 상장주는 -60%↓), 바닥 대비 반등 +80% 이하
+  신호  20선 회복 또는 60선 회복(+2%, 거래량 1.2배), 또는 상승 다이버전스·베어 트랩 + 장대양봉(+5%, 거래량 2배)
+  단테 기법이 성립한 종목은 본문에만 나온다. 224선이 없는 상장 25봉 이상 종목도 이 줄로 본다.
+거래대금 하한: 20일 평균이 하한 미만이어도 당일 거래대금이 하한 3배 이상이면 본다 (급등 첫날 누락 방지).
+
 출력: reports/dante/latest.json  ({"mode", "asof", "message", "hits"})
 사용: python screener/dante_scan.py am|pm
      python screener/dante_scan.py backtest 일수 종목명...
@@ -39,6 +45,7 @@ KST = timezone(timedelta(hours=9))
 MIN_VALUE_MINE = 3e8    # 관심종목 20일 평균 거래대금 하한
 MIN_VALUE_MARKET = 10e8  # 관심종목 밖 하한
 MARKET_MAX = 12          # 관심종목 밖은 기법 수·거래량 순으로 이만큼만
+REBOUND_MAX = 8          # 바닥 반등 참고 최대 개수
 
 
 def crossed_up(df, i, col):
@@ -156,6 +163,44 @@ def rsi_note(df, i, vol_x):
     return ", ".join(parts), score
 
 
+def rebound(df, i, vol_x):
+    """깊은 조정 뒤 오늘 나온 첫 반등 신호. 없으면 None."""
+    t, p = df.iloc[i], df.iloc[i - 1]
+    w = df.iloc[max(0, i - 240):i + 1]
+    bot_w = df.iloc[max(0, i - 29):i + 1]
+    b_idx = bot_w["Low"].idxmin()
+    before = w.loc[:b_idx]
+    if len(before) < 2:
+        return None
+    pk_idx = before["High"].idxmax()
+    peak, bottom = float(before["High"].max()), float(bot_w["Low"].min())
+    drop = (bottom / peak - 1) * 100
+    young = pd.isna(t["MA224"])
+    if drop > (-60 if young else -40) or t["Close"] > bottom * 1.8:
+        return None
+    trig = []
+    for n in [20, 60]:
+        if pd.notna(t[f"MA{n}"]) and pd.notna(p[f"MA{n}"]) and crossed_up(df, i, f"MA{n}") and t["chg"] >= 2 and vol_x >= 1.2:
+            trig.append(f"{n}선 회복")
+    note, score = rsi_note(df, i, vol_x)
+    turn = [x for x in ["상승 다이버전스", "베어 트랩"] if x in note]
+    if turn and t["chg"] >= 5 and vol_x >= 2:
+        trig.append(" + ".join(turn) + " 장대양봉")
+    if not trig:
+        return None
+    why = (f"고점 {peak:,.0f}({pk_idx:%y.%m}) 대비 바닥 {bottom:,.0f} {drop:.0f}%, 바닥 대비 +{(t['Close'] / bottom - 1) * 100:.0f}%"
+           + (f", 상장 {len(df)}봉·224선 없음" if young else ""))
+    return {"trig": trig, "why": why, "rsi": note, "rsi_score": score,
+            "fail": f"오늘 저가 {t['Low']:,.0f} 이탈"}
+
+
+def fmt_rebound(h):
+    r = h["rebound"]
+    return "\n".join([f"• {h['name']} {h['close']:,} ({h['chg']:+.1f}%, 거래량 {h['vol_x']}배) {' + '.join(r['trig'])}",
+                      f"  {r['why']}", f"  RSI 보조: {r['rsi']}",
+                      f"  실패 기준: {r['fail']}, 5거래일 안에 종가가 신호일 고가 {h['time_high']:,} 못 넘김"])
+
+
 def fmt_hit(h):
     head = f"• {h['name']} {h['close']:,} ({h['chg']:+.1f}%, 거래량 {h['vol_x']}배) {' + '.join(s[0] for s in h['sig'])}"
     body = [f"  {name}: {why}" for name, why, _ in h["sig"]]
@@ -177,21 +222,24 @@ def main(mode):
     def one(r):
         try:
             df = load(r["Code"], mode, today)
-            if len(df) < 120:
+            if len(df) < 25:
                 return None
             i = len(df) - 1
             val20 = float((df["Close"] * df["Volume"]).iloc[-20:].mean())
+            val1 = float(df["Close"].iloc[i] * df["Volume"].iloc[i])
             is_mine = r["Name"] in mine
-            if val20 < (MIN_VALUE_MINE if is_mine else MIN_VALUE_MARKET):
+            floor = MIN_VALUE_MINE if is_mine else MIN_VALUE_MARKET
+            if val20 < floor and val1 < floor * 3:
                 return str(df.index[i].date()), None
-            sig, vol_x = signals(df, i)
-            if not sig:
+            sig, vol_x = signals(df, i) if len(df) >= 120 else ([], round(float(df["Volume"].iloc[i] / df["VMA20"].iloc[i - 1]), 1))
+            reb = None if sig else rebound(df, i, vol_x)
+            if not sig and not reb:
                 return str(df.index[i].date()), None
-            note, score = rsi_note(df, i, vol_x)
+            note, score = rsi_note(df, i, vol_x) if sig else ("", 0)
             return str(df.index[i].date()), {
                 "name": r["Name"], "code": r["Code"], "mine": is_mine, "close": int(df["Close"].iloc[i]),
                 "chg": round(float(df["chg"].iloc[i]), 1), "vol_x": vol_x, "val20_eok": round(val20 / 1e8),
-                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i])}
+                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i]), "rebound": reb}
         except Exception as e:
             print(f"{r['Name']} failed: {e!r}", file=sys.stderr)
             return None
@@ -199,7 +247,10 @@ def main(mode):
     with ThreadPoolExecutor(12) as ex:
         res = [x for x in ex.map(one, [r for _, r in uni.iterrows()]) if x]
     asof = max(d for d, _ in res)
-    hits = [h for d, h in res if h and d == asof]
+    found = [h for d, h in res if h and d == asof]
+    hits = [h for h in found if h["sig"]]
+    rebs = sorted([h for h in found if h["rebound"]],
+                  key=lambda h: (not h["mine"], -h["rebound"]["rsi_score"], -len(h["rebound"]["trig"]), -h["vol_x"]))
     order = {"밥그릇 3번": 0, "112·224": 1, "지분": 2, "역매공파": 3, "256": 4, "오돌이": 5}
     key = lambda h: (-len(h["sig"]), min(order[s[0]] for s in h["sig"]), -h["rsi_score"], -h["vol_x"])
     my = sorted([h for h in hits if h["mine"]], key=key)
@@ -213,11 +264,15 @@ def main(mode):
         more = f" (상위 {MARKET_MAX}개, 전체 {len(mk)}개)" if len(mk) > MARKET_MAX else ""
         lines.append("관심종목 밖" + more)
         lines += [fmt_hit(h) for h in mk[:MARKET_MAX]]
+    if mode == "am" and rebs:
+        more = f" (상위 {REBOUND_MAX}개, 전체 {len(rebs)}개)" if len(rebs) > REBOUND_MAX else ""
+        lines.append("바닥 반등 참고 (단테 기법 아님)" + more)
+        lines += [fmt_rebound(h) for h in rebs[:REBOUND_MAX]]
 
     out = ROOT / "reports" / "dante"
     out.mkdir(parents=True, exist_ok=True)
     data = {"mode": mode, "asof": asof, "generated": now.isoformat(timespec="minutes"), "message": "\n".join(lines),
-            "checked": len(res), "hits": my + mk}
+            "checked": len(res), "hits": my + mk, "rebounds": rebs}
     (out / "latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(data["message"])
 
@@ -247,12 +302,15 @@ def diag():
         out.append(f"## {name} {code} 봉수 {n} (120 미만이면 제외), 20일 평균 거래대금 {val20:.0f}억 (하한 10억)")
         for i in range(max(2, n - 10), n):
             t = df.iloc[i]
-            sig, vx = signals(df, i) if n >= 62 else ([], 0)
+            vx = round(float(t["Volume"] / df["VMA20"].iloc[i - 1]), 1)
+            sig = signals(df, i)[0] if n >= 62 else []
+            rb = rebound(df, i, vx)
             note = rsi_note(df, i, float(t["Volume"] / df["VMA20"].iloc[i - 1]))[0] if n >= 20 else ""
             ma = " ".join(f"MA{k} {t[f'MA{k}']:,.0f}" if pd.notna(t[f"MA{k}"]) else f"MA{k} -" for k in [5, 20, 60, 112, 224])
             out.append(f"{df.index[i].date()} 종가 {t['Close']:,.0f} ({t['chg']:+.1f}%) 고 {t['High']:,.0f} 저 {t['Low']:,.0f} "
                        f"거래량 {t['Volume'] / df['VMA20'].iloc[i - 1]:.1f}배 | {ma} | {note} | "
-                       + (" / ".join(f"{a}: {b}" for a, b, _ in sig) or "기법 없음"))
+                       + (" / ".join(f"{a}: {b}" for a, b, _ in sig) or "기법 없음")
+                       + (f" | 바닥 반등: {' + '.join(rb['trig'])} ({rb['why']})" if rb else ""))
         hi = df["High"].max()
         out.append(f"상장 후(또는 800일) 최고가 {hi:,.0f} {df['High'].idxmax().date()}, 최저가 {df['Low'].min():,.0f} {df['Low'].idxmin().date()}")
     path = ROOT / "reports" / "dante" / "diag.txt"
