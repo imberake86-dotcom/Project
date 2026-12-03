@@ -1,0 +1,28 @@
+name: dante-ntfy
+
+# 스레드에 올린 단테 알림(reports/dante/latest.json message)을 justin 폰·PC 의 ntfy 로도 보낸다.
+# 토픽은 저장소 비밀값 NTFY_TOPIC (저장소가 공개라 코드에 적지 않는다). 프로젝트 루틴이 게시 직후 dispatch 한다.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: latest.json 을 읽을 브랜치
+        default: claude/project-thread-13a1xl
+      test:
+        description: true 면 시험 알림만 보냄
+        default: "false"
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: read latest.json from ref
+        run: git fetch --depth 1 origin "${{ github.event.inputs.ref }}" && git show FETCH_HEAD:reports/dante/latest.json > /tmp/latest.json
+      - name: send
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then echo "NTFY_TOPIC 비밀값 없음"; exit 1; fi
+          if [ "${{ github.event.inputs.test }}" = "true" ]; then python screener/ntfy_push.py --test; else python screener/ntfy_push.py /tmp/latest.json; fi
