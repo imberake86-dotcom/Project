@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: am 또는 pm
+        description: am, pm, diag, ntfy-test, 또는 ntfy:<브랜치> (그 브랜치 latest.json 을 ntfy 로 전송)
         default: pm
 
 permissions:
@@ -30,9 +30,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install finance-datareader pandas numpy requests
-      - run: python screener/dante_scan.py "$MODE"
+      - name: ntfy push only
+        if: startsWith(env.MODE, 'ntfy')
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then echo "NTFY_TOPIC 비밀값 없음"; exit 1; fi
+          if [ "$MODE" = "ntfy-test" ]; then python screener/ntfy_push.py --test; exit 0; fi
+          git fetch --depth 1 origin "${MODE#ntfy:}"
+          git show FETCH_HEAD:reports/dante/latest.json > /tmp/latest.json
+          python screener/ntfy_push.py /tmp/latest.json
+      - if: ${{ !startsWith(env.MODE, 'ntfy') }}
+        run: pip install finance-datareader pandas numpy requests
+      - if: ${{ !startsWith(env.MODE, 'ntfy') }}
+        run: python screener/dante_scan.py "$MODE"
       - name: commit result
+        if: ${{ !startsWith(env.MODE, 'ntfy') }}
         run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
