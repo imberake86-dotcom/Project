@@ -48,25 +48,54 @@ MIN_VALUE_MARKET = 10e8  # 관심종목 밖 하한
 MARKET_MAX = 12          # 관심종목 밖은 기법 수·거래량 순으로 이만큼만
 REBOUND_MAX = 8          # 바닥 반등 참고 최대 개수
 BEST_MAX = 8             # 아침 알림 베스트 개수 (2026-12-04 justin 요청)
-# 하락 추세가 전환되는 자리에 가중치. 밥그릇 3번·역매공파는 바닥에서 추세가 꺾이는 자리, 256 은 전환 초입,
-# 112·224·지분은 회복 확인, 오돌이는 눌림.
-TURN_W = {"밥그릇 3번": 3, "역매공파": 3, "256": 2, "112·224": 1, "지분": 1, "오돌이": 0}
-REBOUND_W = 2.5
+# 2026-12-04 justin: 바닥에서 이미 50% 넘게 오른 자리는 늦다. 5일선이 20일선을 막 뚫은 추세 전환 초입을 우선하고,
+# 그 자리에서 밥그릇 3번·바닥 반등·오돌이·역매공파가 겹치면 베스트.
+TURN_W = {"밥그릇 3번": 2, "역매공파": 2, "오돌이": 2, "256": 1.5, "112·224": 1, "지분": 1}
+REBOUND_W = 2
+LATE_PCT = 50            # 60봉 최저가 대비 이만큼 넘게 오른 종목은 베스트에서 뺀다
+
+
+def turn_info(df, i):
+    """(5일선이 20일선을 위로 뚫은 지 몇 봉째, 없으면 None), 60봉 최저가 대비 상승률 %"""
+    gc = None
+    for k in range(0, 10):
+        j = i - k
+        if j < 1:
+            break
+        a, b = df.iloc[j], df.iloc[j - 1]
+        if pd.isna(a["MA20"]) or pd.isna(b["MA20"]) or a["MA5"] < a["MA20"]:
+            break
+        if b["MA5"] < b["MA20"]:
+            gc = k
+            break
+    if df["MA5"].iloc[i] < df["MA20"].iloc[i]:
+        gc = None
+    low = float(df["Low"].iloc[max(0, i - 59):i + 1].min())
+    return gc, round((float(df["Close"].iloc[i]) / low - 1) * 100)
+
+
+def turn_text(h):
+    gc = h.get("gc5_20")
+    g = "5/20 골든크로스 " + ("오늘" if gc == 0 else f"{gc}봉 전") if gc is not None else "5/20 골든크로스 없음"
+    return f"{g}, 60일 저점 대비 +{h.get('from_bottom', 0)}%"
 
 
 def best_score(h):
-    """아침 베스트 순위 점수: 추세 전환 가중치 + 겹친 기법·RSI 근거 - 과열."""
+    """아침 베스트 점수: 5/20 골든크로스 초입 + 전환형 기법 겹침 - 바닥 대비 과상승·과열. 늦은 자리는 None."""
+    up = h.get("from_bottom", 0)
+    if up > LATE_PCT:
+        return None
+    gc = h.get("gc5_20")
+    sc = 3 if gc is not None and gc <= 3 else 2 if gc is not None and gc <= 5 else 1 if gc is not None else 0
     if h["sig"]:
         names = [x[0] for x in h["sig"]]
-        sc = max(TURN_W[n] for n in names) + 0.5 * (len(names) - 1) + 0.5 * h["rsi_score"]
+        sc += max(TURN_W[n] for n in names) + 0.5 * (len(names) - 1) + 0.5 * h["rsi_score"]
         note = h["rsi"]
     else:
         r = h["rebound"]
-        sc = REBOUND_W + 0.5 * (len(r["trig"]) - 1) + 0.5 * r["rsi_score"]
+        sc += REBOUND_W + 0.5 * (len(r["trig"]) - 1) + 0.5 * r["rsi_score"]
         note = r["rsi"]
-        m = re.search(r"바닥 대비 \+(\d+)%", r["why"])
-        if m and int(m.group(1)) > 60:
-            sc -= 1  # 바닥에서 이미 많이 오름
+    sc += 1 if up <= 20 else 0 if up <= 35 else -1
     m = re.search(r"RSI (\d+)", note or "")
     if m and int(m.group(1)) >= 75:
         sc -= 1  # 과열: 전환 자리라기보다 추격
@@ -295,10 +324,11 @@ def main(mode):
                 return str(df.index[i].date()), None
             note, score = rsi_note(df, i, vol_x) if sig else ("", 0)
             box = plan(df, i, [f for *_, f in sig] if sig else [])
+            gc, up = turn_info(df, i)
             return str(df.index[i].date()), {
                 "name": r["Name"], "code": r["Code"], "mine": is_mine, "close": int(df["Close"].iloc[i]),
                 "chg": round(float(df["chg"].iloc[i]), 1), "vol_x": vol_x, "val20_eok": round(val20 / 1e8),
-                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i]), "rebound": reb, "plan": box}
+                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i]), "rebound": reb, "plan": box, "gc5_20": gc, "from_bottom": up}
         except Exception as e:
             print(f"{r['Name']} failed: {e!r}", file=sys.stderr)
             return None
@@ -324,16 +354,19 @@ def main(mode):
         lines.append("관심종목 밖" + more)
         lines += [fmt_hit(h) for h in mk[:MARKET_MAX]]
     if mode == "am":
-        pool = sorted(hits + rebs, key=lambda h: (-best_score(h), -h["vol_x"]))
+        pool = sorted([h for h in hits + rebs if best_score(h) is not None], key=lambda h: (-best_score(h), -h["vol_x"]))
         best = pool[:BEST_MAX]
         for h in best:
             h["best_score"] = best_score(h)
-        lines = [lines[0].replace("단테 기법 발굴", f"단테 베스트 {len(best)}").replace("종목 확인)", f"종목 중 후보 {len(pool)}개, 추세 전환 자리 우선)")]
+            h["turn"] = turn_text(h)
+        lines = [lines[0].replace("단테 기법 발굴", f"단테 베스트 {len(best)}").replace("종목 확인)", f"종목 중 후보 {len(pool)}개, 5/20 골든크로스 초입 우선, 바닥 대비 +{LATE_PCT}% 넘은 종목 제외)")]
         if not best:
             lines.append("새로 성립한 기법·바닥 반등 없음")
         for k, h in enumerate(best, 1):
             txt = fmt_hit(h) if h["sig"] else fmt_rebound(h).replace(" + ".join(h["rebound"]["trig"]), "바닥 반등: " + " + ".join(h["rebound"]["trig"]), 1)
-            lines.append(txt.replace("• ", f"{k}. " + ("★" if h["mine"] else ""), 1))
+            txt = txt.replace("• ", f"{k}. " + ("★" if h["mine"] else ""), 1)
+            head, rest = txt.split("\n", 1)
+            lines.append(f"{head}\n  전환: {turn_text(h)}\n{rest}")
 
     out = ROOT / "reports" / "dante"
     out.mkdir(parents=True, exist_ok=True)

@@ -72,7 +72,7 @@ def box(h, reb=False):
              f"익절  {p['target']:,}  {pct(p['target'], e)}  {p['target_why']}",
              f"손익비 1 : {rr:.1f}",
              "━━━━━━━━━━━━",
-             "이유"] + [f"· {w}" for w in why]
+             "이유"] + ([f"· 전환: {h['turn']}"] if h.get("turn") else []) + [f"· {w}" for w in why]
     rsi = h["rebound"]["rsi"] if reb else h.get("rsi")
     if rsi:
         lines.append(f"· {rsi}")
