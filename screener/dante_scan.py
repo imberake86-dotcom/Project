@@ -53,6 +53,7 @@ BEST_MAX = 8             # 아침 알림 베스트 개수 (2026-12-04 justin 요
 TURN_W = {"밥그릇 3번": 2, "역매공파": 2, "오돌이": 2, "256": 1.5, "112·224": 1, "지분": 1}
 REBOUND_W = 2
 LATE_PCT = 50            # 60봉 최저가 대비 이만큼 넘게 오른 종목은 베스트에서 뺀다
+VAL_X_MIN = 5            # 베스트 필수: 거래대금 전일 대비 5배 이상 (2026-12-04 justin). 못 채우면 8개보다 적게 보낸다.
 
 
 def turn_info(df, i):
@@ -77,13 +78,13 @@ def turn_info(df, i):
 def turn_text(h):
     gc = h.get("gc5_20")
     g = "5/20 골든크로스 " + ("오늘" if gc == 0 else f"{gc}봉 전") if gc is not None else "5/20 골든크로스 없음"
-    return f"{g}, 60일 저점 대비 +{h.get('from_bottom', 0)}%"
+    return f"{g}, 60일 저점 대비 +{h.get('from_bottom', 0)}%, 거래대금 전일 대비 {h.get('val_x', 0)}배"
 
 
 def best_score(h):
     """아침 베스트 점수: 5/20 골든크로스 초입 + 전환형 기법 겹침 - 바닥 대비 과상승·과열. 늦은 자리는 None."""
     up = h.get("from_bottom", 0)
-    if up > LATE_PCT:
+    if up > LATE_PCT or h.get("val_x", 0) < VAL_X_MIN:
         return None
     gc = h.get("gc5_20")
     sc = 3 if gc is not None and gc <= 3 else 2 if gc is not None and gc <= 5 else 1 if gc is not None else 0
@@ -325,10 +326,12 @@ def main(mode):
             note, score = rsi_note(df, i, vol_x) if sig else ("", 0)
             box = plan(df, i, [f for *_, f in sig] if sig else [])
             gc, up = turn_info(df, i)
+            vprev = float(df["Close"].iloc[i - 1] * df["Volume"].iloc[i - 1])
+            val_x = round(val1 / vprev, 1) if vprev > 0 else 0.0
             return str(df.index[i].date()), {
                 "name": r["Name"], "code": r["Code"], "mine": is_mine, "close": int(df["Close"].iloc[i]),
                 "chg": round(float(df["chg"].iloc[i]), 1), "vol_x": vol_x, "val20_eok": round(val20 / 1e8),
-                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i]), "rebound": reb, "plan": box, "gc5_20": gc, "from_bottom": up}
+                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i]), "rebound": reb, "plan": box, "gc5_20": gc, "from_bottom": up, "val_x": val_x}
         except Exception as e:
             print(f"{r['Name']} failed: {e!r}", file=sys.stderr)
             return None
@@ -359,9 +362,9 @@ def main(mode):
         for h in best:
             h["best_score"] = best_score(h)
             h["turn"] = turn_text(h)
-        lines = [lines[0].replace("단테 기법 발굴", f"단테 베스트 {len(best)}").replace("종목 확인)", f"종목 중 후보 {len(pool)}개, 5/20 골든크로스 초입 우선, 바닥 대비 +{LATE_PCT}% 넘은 종목 제외)")]
+        lines = [lines[0].replace("단테 기법 발굴", f"단테 베스트 {len(best)}").replace("종목 확인)", f"종목 중 후보 {len(pool)}개, 5/20 골든크로스 초입 우선, 거래대금 전일 대비 {VAL_X_MIN}배 이상만, 바닥 대비 +{LATE_PCT}% 넘은 종목 제외)")]
         if not best:
-            lines.append("새로 성립한 기법·바닥 반등 없음")
+            lines.append(f"오늘은 조건(5/20 전환 초입·거래대금 {VAL_X_MIN}배·바닥 대비 +{LATE_PCT}% 이하)을 모두 채운 종목이 없습니다")
         for k, h in enumerate(best, 1):
             txt = fmt_hit(h) if h["sig"] else fmt_rebound(h).replace(" + ".join(h["rebound"]["trig"]), "바닥 반등: " + " + ".join(h["rebound"]["trig"]), 1)
             txt = txt.replace("• ", f"{k}. " + ("★" if h["mine"] else ""), 1)
