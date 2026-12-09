@@ -50,7 +50,7 @@ REBOUND_MAX = 8          # 바닥 반등 참고 최대 개수
 BEST_MAX = 8             # 아침 알림 베스트 개수 (2026-12-04 justin 요청)
 # 2026-12-04 justin: 바닥에서 이미 50% 넘게 오른 자리는 늦다. 5일선이 20일선을 막 뚫은 추세 전환 초입을 우선하고,
 # 그 자리에서 밥그릇 3번·바닥 반등·오돌이·역매공파가 겹치면 베스트.
-TURN_W = {"밥그릇 3번": 2, "역매공파": 2, "오돌이": 2, "5선 전환": 2, "256": 1.5, "112·224": 1, "지분": 1}
+TURN_W = {"밥그릇 3번": 2, "역매공파": 2, "오돌이": 2, "5선 전환": 2, "과매도 탈출": 2, "256": 1.5, "112·224": 1, "지분": 1}
 REBOUND_W = 2
 LATE_PCT = 50            # 60봉 최저가 대비 이만큼 넘게 오른 종목은 베스트에서 뺀다
 VAL_X_MIN = 5            # 베스트 필수: 거래대금 전일 대비 5배 이상 (2026-12-04 justin). 못 채우면 8개보다 적게 보낸다.
@@ -167,6 +167,10 @@ def signals(df, i):
             out.append(("5선 전환", f"60일 고점 대비 {drop:.0f}% 하락 뒤 5선이 {'·'.join(f'{c}선' for c in crosses)} 상향 돌파",
                         f"종가 {n}선 {t[f'MA{n}']:,.0f} 이탈"))
 
+    ox = oversold_exit(df, i)
+    if ox and t["Close"] > t["Open"]:
+        out.append(("과매도 탈출", *ox))
+
     pp = df.iloc[i - 2]
     odol = (p["Close"] < p["MA5"] and pp["Close"] < pp["MA5"] and t["Close"] > t["MA5"] and t["Close"] > t["Open"]
             and t["Close"] > p["Open"] and t["Volume"] > p["Volume"] and vol_x >= 1.0)
@@ -191,6 +195,42 @@ def rsi(close, n=14):
     up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
     dn = (-d).clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
     return 100 - 100 / (1 + up / dn.replace(0, float("nan")))
+
+
+def mfi(df, n=14):
+    tp = (df["High"] + df["Low"] + df["Close"]) / 3
+    mf = tp * df["Volume"]
+    pos = mf.where(tp > tp.shift(1), 0).rolling(n).sum()
+    neg = mf.where(tp < tp.shift(1), 0).rolling(n).sum()
+    return 100 - 100 / (1 + pos / neg.replace(0, 1e-9))
+
+
+OVERSOLD = 20
+
+
+def oversold_exit(df, i):
+    """2026-12-09 justin: 하락·박스권에서 RSI·MFI 가 20 이하 과매도를 지나 함께 올라서는 자리. (근거, 실패) 또는 None."""
+    if i < 80:
+        return None
+    w = df.iloc[:i + 1]
+    r, m = rsi(w["Close"]), mfi(w)
+
+    def ok(j):
+        return (r.iloc[j - 15:j].min() <= OVERSOLD and m.iloc[j - 15:j].min() <= OVERSOLD
+                and r.iloc[j] > 30 and m.iloc[j] > 30 and r.iloc[j] > r.iloc[j - 1] and m.iloc[j] > m.iloc[j - 1])
+    if not ok(i) or any(ok(j) for j in range(i - 10, i)):
+        return None
+    t = df.iloc[i]
+    hi, lo = float(df["High"].iloc[i - 60:i].max()), float(df["Low"].iloc[i - 60:i].min())
+    if t["MA20"] < t["MA60"] and t["Close"] < hi * 0.85:
+        ctx = f"하락 추세(60일 고점 대비 {(t['Close'] / hi - 1) * 100:.0f}%)"
+    elif hi / lo - 1 <= 0.3:
+        ctx = f"60일 박스권({lo:,.0f}~{hi:,.0f})"
+    else:
+        return None
+    low = float(df["Low"].iloc[i - 15:i + 1].min())
+    return (f"{ctx}에서 RSI {r.iloc[-1]:.0f}·MFI {m.iloc[-1]:.0f}, 최근 15봉 안 둘 다 {OVERSOLD} 이하 과매도 뒤 함께 반등",
+            f"과매도 구간 저점 {low:,.0f} 이탈")
 
 
 def rsi_note(df, i, vol_x):
@@ -356,7 +396,7 @@ def main(mode):
     hits = [h for h in found if h["sig"]]
     rebs = sorted([h for h in found if h["rebound"]],
                   key=lambda h: (not h["mine"], -h["rebound"]["rsi_score"], -len(h["rebound"]["trig"]), -h["vol_x"]))
-    order = {"밥그릇 3번": 0, "112·224": 1, "지분": 2, "역매공파": 3, "5선 전환": 4, "256": 5, "오돌이": 6}
+    order = {"밥그릇 3번": 0, "112·224": 1, "지분": 2, "역매공파": 3, "5선 전환": 4, "과매도 탈출": 5, "256": 6, "오돌이": 7}
     key = lambda h: (-len(h["sig"]), min(order[s[0]] for s in h["sig"]), -h["rsi_score"], -h["vol_x"])
     my = sorted([h for h in hits if h["mine"]], key=key)
     mk = sorted([h for h in hits if not h["mine"]], key=key)
