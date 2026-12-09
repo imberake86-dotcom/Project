@@ -50,7 +50,7 @@ REBOUND_MAX = 8          # 바닥 반등 참고 최대 개수
 BEST_MAX = 8             # 아침 알림 베스트 개수 (2026-12-04 justin 요청)
 # 2026-12-04 justin: 바닥에서 이미 50% 넘게 오른 자리는 늦다. 5일선이 20일선을 막 뚫은 추세 전환 초입을 우선하고,
 # 그 자리에서 밥그릇 3번·바닥 반등·오돌이·역매공파가 겹치면 베스트.
-TURN_W = {"밥그릇 3번": 2, "역매공파": 2, "오돌이": 2, "256": 1.5, "112·224": 1, "지분": 1}
+TURN_W = {"밥그릇 3번": 2, "역매공파": 2, "오돌이": 2, "5선 전환": 2, "256": 1.5, "112·224": 1, "지분": 1}
 REBOUND_W = 2
 LATE_PCT = 50            # 60봉 최저가 대비 이만큼 넘게 오른 종목은 베스트에서 뺀다
 VAL_X_MIN = 5            # 베스트 필수: 거래대금 전일 대비 5배 이상 (2026-12-04 justin). 못 채우면 8개보다 적게 보낸다.
@@ -153,6 +153,19 @@ def signals(df, i):
         if rev and spikes and settle:
             tgt = f"1차 목표 224선 {t['MA224']:,.0f}"
             out.append(("역매공파", f"역배열 바닥에서 거래량 급증 {spikes}회 뒤 60선 위 안착 2일째, {tgt}", f"60선 {t['MA60']:,.0f} 이탈"))
+
+    # 2026-12-09 justin: 쭉 하락하던 주가가 5일선이 20일선이나 60일선을 뚫고 추세를 전환하는 패턴.
+    # 하락 추세 = 20선이 20봉 전보다 낮고(내려오는 중) 20선이 60선 아래(역배열), 60봉 고점 대비 -20% 이상.
+    if i >= 80 and pd.notna(t["MA60"]):
+        a = df.iloc[i - 21]
+        hi60 = float(df["High"].iloc[i - 60:i].max())
+        down = p["MA20"] < a["MA20"] and p["MA20"] < p["MA60"] and float(df["Low"].iloc[i - 20:i + 1].min()) <= hi60 * 0.8
+        crosses = [n for n in [20, 60] if p["MA5"] <= p[f"MA{n}"] and t["MA5"] > t[f"MA{n}"]]
+        if down and crosses and t["Close"] > t["MA5"] and t["chg"] > 0:
+            n = max(crosses)
+            drop = (float(df["Low"].iloc[i - 20:i + 1].min()) / hi60 - 1) * 100
+            out.append(("5선 전환", f"60일 고점 대비 {drop:.0f}% 하락 뒤 5선이 {'·'.join(f'{c}선' for c in crosses)} 상향 돌파",
+                        f"종가 {n}선 {t[f'MA{n}']:,.0f} 이탈"))
 
     pp = df.iloc[i - 2]
     odol = (p["Close"] < p["MA5"] and pp["Close"] < pp["MA5"] and t["Close"] > t["MA5"] and t["Close"] > t["Open"]
@@ -343,7 +356,7 @@ def main(mode):
     hits = [h for h in found if h["sig"]]
     rebs = sorted([h for h in found if h["rebound"]],
                   key=lambda h: (not h["mine"], -h["rebound"]["rsi_score"], -len(h["rebound"]["trig"]), -h["vol_x"]))
-    order = {"밥그릇 3번": 0, "112·224": 1, "지분": 2, "역매공파": 3, "256": 4, "오돌이": 5}
+    order = {"밥그릇 3번": 0, "112·224": 1, "지분": 2, "역매공파": 3, "5선 전환": 4, "256": 5, "오돌이": 6}
     key = lambda h: (-len(h["sig"]), min(order[s[0]] for s in h["sig"]), -h["rsi_score"], -h["vol_x"])
     my = sorted([h for h in hits if h["mine"]], key=key)
     mk = sorted([h for h in hits if not h["mine"]], key=key)
