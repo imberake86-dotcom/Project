@@ -349,7 +349,12 @@ def main(mode):
     mk = sorted([h for h in hits if not h["mine"]], key=key)
 
     label = {"am": "아침", "pm": "장마감"}[mode]
-    lines = [f"[{label}] 단테 기법 발굴 ({pd.Timestamp(asof):%m/%d} 종가 기준, {len(res)}종목 확인)"]
+    # 2026-12-09 justin: 오후 알림을 14:30 으로. 15:30 전 pm 실행은 장중 시세 기준임을 밝힌다.
+    intraday = mode == "pm" and asof == str(today) and (now.hour, now.minute) < (15, 30)
+    basis = f"{pd.Timestamp(asof):%m/%d} 종가 기준"
+    if intraday:
+        label, basis = "오후 장중", f"{pd.Timestamp(asof):%m/%d} {now:%H:%M} 장중 시세 기준, 종가 아님"
+    lines = [f"[{label}] 단테 기법 발굴 ({basis}, {len(res)}종목 확인)"]
     lines.append("관심종목" + ("" if my else ": 새로 성립한 기법 없음"))
     lines += [fmt_hit(h) for h in my]
     if mk:
@@ -373,7 +378,7 @@ def main(mode):
 
     out = ROOT / "reports" / "dante"
     out.mkdir(parents=True, exist_ok=True)
-    data = {"mode": mode, "asof": asof, "generated": now.isoformat(timespec="minutes"), "message": "\n".join(lines),
+    data = {"mode": mode, "intraday": intraday, "asof": asof, "generated": now.isoformat(timespec="minutes"), "message": "\n".join(lines),
             "checked": len(res), "hits": my + mk, "rebounds": rebs}
     if mode == "am":
         data["best"] = best

@@ -81,7 +81,7 @@ def box(h, reb=False):
 
 
 def boxes(topic, d):
-    label = {"am": "아침", "pm": "장마감"}.get(d["mode"], d["mode"])
+    label = "오후 장중" if d.get("intraday") else {"am": "아침", "pm": "장마감"}.get(d["mode"], d["mode"])
     if "best" in d:  # 아침: 추세 전환 가중 베스트 N개만
         seq = d["best"]
         items = []
@@ -106,7 +106,7 @@ def boxes(topic, d):
     else:
         head = f"관심종목 {len(mine)}개 · 관심 밖 {len(mk)}개" + (f" · 바닥 반등 {len(rebs)}개" if rebs else "")
     summary = head + f"\n{d['checked']}종목 확인. 종목별 알림을 눌러 보세요."
-    send(topic, f"[{label}] 단테 {date} 종가 기준", summary if items else "오늘은 조건을 모두 채운 종목이 없습니다", 3, ["bell"])
+    send(topic, f"[{label}] 단테 {date} " + ("장중 시세 기준" if d.get("intraday") else "종가 기준"), summary if items else "오늘은 조건을 모두 채운 종목이 없습니다", 3, ["bell"])
 
 
 if __name__ == "__main__":
