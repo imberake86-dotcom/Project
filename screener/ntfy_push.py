@@ -76,6 +76,8 @@ def box(h, reb=False):
     rsi = h["rebound"]["rsi"] if reb else h.get("rsi")
     if rsi:
         lines.append(f"· {rsi}")
+    for v in h.get("vol_notes") or []:
+        lines.append(f"· {v}")
     lines.append(f"· 5거래일 안에 종가 {h['time_high']:,} 못 넘으면 실패")
     return title, "\n".join(lines)
 

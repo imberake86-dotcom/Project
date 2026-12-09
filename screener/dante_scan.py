@@ -96,6 +96,7 @@ def best_score(h):
         r = h["rebound"]
         sc += REBOUND_W + 0.5 * (len(r["trig"]) - 1) + 0.5 * r["rsi_score"]
         note = r["rsi"]
+    sc += 0.5 * h.get("vol_score", 0)  # 거래량 규칙 가점·감점
     sc += 1 if up <= 20 else 0 if up <= 35 else -1
     m = re.search(r"RSI (\d+)", note or "")
     if m and int(m.group(1)) >= 75:
@@ -184,6 +185,8 @@ def signals(df, i):
                 if pd.notna(m) and t["Low"] <= m * 1.03 and t["Close"] > m:
                     spot = f"{n}선 지지"
                     break
+        if spot and pd.notna(t["MA224"]) and t["Close"] < t["MA224"]:
+            spot = None  # R5: 224선 아래 눌림은 매수 대상에서 제외 (2026-12-09 거래량 강의)
         if spot:
             out.append(("오돌이", f"{spot}에서 5선 {t['MA5']:,.0f} 회복 양봉, 거래량 전일 {t['Volume'] / p['Volume']:.1f}배",
                         f"오늘 저가 {t['Low']:,.0f} 이탈"))
@@ -335,10 +338,67 @@ def plan(df, i, fails):
             "target": int(round(tgt)), "target_why": tgt_why}
 
 
+BREAKOUT = {"밥그릇 3번", "112·224", "지분", "256", "역매공파", "5선 전환"}
+
+
+def vol_review(df, i, names):
+    """2026-12-09 justin: 단테 거래량 강의 규칙(일봉으로 판정 가능한 것만). (문구 목록, 점수).
+    R1 돌파 거래량, R2·R3 눌림 거래량, R8 폭발 추격 경고, §5 흡수·분산. R5 는 signals 에서 오돌이 제외로 적용.
+    분봉 페이스(§4)는 데이터가 없어 쓰지 않는다."""
+    t, p = df.iloc[i], df.iloc[i - 1]
+    vma = float(df["VMA20"].iloc[i - 1]) or 1.0
+    vx = float(t["Volume"]) / vma
+    notes, sc = [], 0
+    if BREAKOUT & set(names) or (not names):
+        if vx >= 2:
+            notes.append(f"R1 돌파 거래량 {vx:.1f}배(20일 평균 대비) 동반")
+            sc += 1
+        elif t["chg"] > 0:
+            notes.append(f"R1 거래량 미동반 돌파({vx:.1f}배), 신뢰도 낮음")
+            sc -= 1
+    if "오돌이" in names or "과매도 탈출" in names:
+        w = df.iloc[max(0, i - 20):i]
+        bo = w[(w["chg"] >= 5) & (w["Volume"] >= 2 * w["VMA20"].shift(1).fillna(vma))]
+        if len(bo):
+            b_idx = bo["Volume"].idxmax()
+            after = df.loc[b_idx:].iloc[1:-1]
+            if len(after):
+                ratio = float(after["Volume"].mean()) / float(bo.loc[b_idx, "Volume"])
+                if ratio <= 0.5:
+                    notes.append(f"R2 돌파봉 뒤 눌림 거래량 {ratio * 100:.0f}% 수준으로 감소")
+                    sc += 1
+        last5 = df.iloc[i - 5:i]
+        heavy_down = int(((last5["chg"] < 0) & (last5["Volume"] >= 1.5 * vma)).sum())
+        if heavy_down >= 2:
+            notes.append(f"R3 최근 5봉 중 대량 하락 {heavy_down}번, 매도 진정 확인 필요")
+            sc -= 1
+    if vx >= 10:
+        notes.append(f"R8 거래량 폭발({vx:.0f}배), 추격 주의")
+        sc -= 1
+    rng = float(t["High"] - t["Low"]) or 1.0
+    if abs(t["chg"]) < 3 and vx >= 3:
+        lo60 = float(df["Low"].iloc[max(0, i - 59):i + 1].min())
+        up = float(t["Close"]) / lo60 - 1
+        upper = float(t["High"] - max(t["Open"], t["Close"])) / rng
+        pos = float(t["Close"] - t["Low"]) / rng
+        if up >= 0.5 and (upper >= 0.5 or pos <= 0.4):
+            notes.append("§5 가격 정체·대량 거래가 크게 오른 자리에서 나옴, 분산 의심")
+            sc -= 1
+        elif up <= 0.3 and pos >= 0.6:
+            notes.append("§5 가격 정체·대량 거래, 종가 고가권 유지, 흡수 가능성")
+            sc += 1
+    return notes, sc
+
+
+def fmt_vol(h):
+    v = h.get("vol_notes")
+    return [f"  거래량 점검: {' / '.join(v)}"] if v else []
+
+
 def fmt_rebound(h):
     r = h["rebound"]
     return "\n".join([f"• {h['name']} {h['close']:,} ({h['chg']:+.1f}%, 거래량 {h['vol_x']}배) {' + '.join(r['trig'])}",
-                      f"  {r['why']}", f"  RSI 보조: {r['rsi']}",
+                      f"  {r['why']}", f"  RSI 보조: {r['rsi']}"] + fmt_vol(h) + [
                       f"  실패 기준: {r['fail']}, 5거래일 안에 종가가 신호일 고가 {h['time_high']:,} 못 넘김"])
 
 
@@ -349,6 +409,7 @@ def fmt_hit(h):
     lines = [head] + body
     if h.get("rsi"):
         lines.append(f"  RSI 보조: {h['rsi']}")
+    lines += fmt_vol(h)
     if h.get("time_high"):
         fails.append(f"5거래일 안에 종가가 신호일 고가 {h['time_high']:,} 못 넘김")
     return "\n".join(lines + [f"  실패 기준: {', '.join(fails)}"])
@@ -381,10 +442,12 @@ def main(mode):
             gc, up = turn_info(df, i)
             vprev = float(df["Close"].iloc[i - 1] * df["Volume"].iloc[i - 1])
             val_x = round(val1 / vprev, 1) if vprev > 0 else 0.0
+            vnotes, vscore = vol_review(df, i, [x[0] for x in sig])
             return str(df.index[i].date()), {
                 "name": r["Name"], "code": r["Code"], "mine": is_mine, "close": int(df["Close"].iloc[i]),
                 "chg": round(float(df["chg"].iloc[i]), 1), "vol_x": vol_x, "val20_eok": round(val20 / 1e8),
-                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i]), "rebound": reb, "plan": box, "gc5_20": gc, "from_bottom": up, "val_x": val_x}
+                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i]), "rebound": reb, "plan": box, "gc5_20": gc, "from_bottom": up, "val_x": val_x,
+                "vol_notes": vnotes, "vol_score": vscore}
         except Exception as e:
             print(f"{r['Name']} failed: {e!r}", file=sys.stderr)
             return None
@@ -397,7 +460,7 @@ def main(mode):
     rebs = sorted([h for h in found if h["rebound"]],
                   key=lambda h: (not h["mine"], -h["rebound"]["rsi_score"], -len(h["rebound"]["trig"]), -h["vol_x"]))
     order = {"밥그릇 3번": 0, "112·224": 1, "지분": 2, "역매공파": 3, "5선 전환": 4, "과매도 탈출": 5, "256": 6, "오돌이": 7}
-    key = lambda h: (-len(h["sig"]), min(order[s[0]] for s in h["sig"]), -h["rsi_score"], -h["vol_x"])
+    key = lambda h: (-len(h["sig"]), min(order[s[0]] for s in h["sig"]), -h.get("vol_score", 0), -h["rsi_score"], -h["vol_x"])
     my = sorted([h for h in hits if h["mine"]], key=key)
     mk = sorted([h for h in hits if not h["mine"]], key=key)
 
