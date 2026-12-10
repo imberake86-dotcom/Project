@@ -9,20 +9,20 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: am, pm, diag, ntfy-test, 또는 ntfy:<브랜치> (그 브랜치 latest.json 을 ntfy 로 전송)
+        description: am, pm, diag, backfill, ntfy-test, 또는 ntfy:<브랜치> (그 브랜치 latest.json 을 ntfy 로 전송)
         default: pm
 
 permissions:
   contents: write
 
 concurrency:
-  group: reports
+  group: ${{ startsWith(github.event.inputs.mode || '', 'ntfy') && 'ntfy' || 'reports' }}
   cancel-in-progress: false
 
 jobs:
   brief:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     env:
       MODE: ${{ github.event.inputs.mode || (github.event.schedule == '40 22 * * 0-4' && 'am' || 'pm') }}
     steps:
@@ -51,5 +51,16 @@ jobs:
           git config user.email github-actions@users.noreply.github.com
           git add reports/dante
           git commit -m "dante ($MODE): $(TZ=Asia/Seoul date +%F)" || exit 0
+          git pull --rebase
+          git push
+      # 추천 성과 소급 채점(기법·조건별 성적)은 오후 알림 뒤 7일마다 새로 만든다 (2026-12-10 justin).
+      - name: weekly backfill refresh
+        if: env.MODE == 'pm'
+        run: |
+          f=reports/dante/backfill.json
+          if [ -f $f ] && python -c "import json,sys,datetime as d; g=d.datetime.fromisoformat(json.load(open('$f'))['generated']); sys.exit(0 if d.datetime.now(g.tzinfo)-g < d.timedelta(days=6) else 1)"; then echo "소급 채점 최신"; exit 0; fi
+          python screener/dante_scan.py backfill 60
+          git add reports/dante
+          git commit -m "dante backfill: $(TZ=Asia/Seoul date +%F)" || exit 0
           git pull --rebase
           git push

@@ -40,6 +40,7 @@ import pandas as pd
 
 from bowl import bowl_at, load, prepare, universe
 from brief import watchlist
+import dante_track as T
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
@@ -398,7 +399,8 @@ def fmt_vol(h):
 def fmt_rebound(h):
     r = h["rebound"]
     return "\n".join([f"• {h['name']} {h['close']:,} ({h['chg']:+.1f}%, 거래량 {h['vol_x']}배) {' + '.join(r['trig'])}",
-                      f"  {r['why']}", f"  RSI 보조: {r['rsi']}"] + fmt_vol(h) + [
+                      f"  {r['why']}", f"  RSI 보조: {r['rsi']}"] + fmt_vol(h)
+                     + ([f"  {h['perf_note']}"] if h.get("perf_note") else []) + [
                       f"  실패 기준: {r['fail']}, 5거래일 안에 종가가 신호일 고가 {h['time_high']:,} 못 넘김"])
 
 
@@ -410,9 +412,36 @@ def fmt_hit(h):
     if h.get("rsi"):
         lines.append(f"  RSI 보조: {h['rsi']}")
     lines += fmt_vol(h)
+    if h.get("perf_note"):
+        lines.append(f"  {h['perf_note']}")
     if h.get("time_high"):
         fails.append(f"5거래일 안에 종가가 신호일 고가 {h['time_high']:,} 못 넘김")
     return "\n".join(lines + [f"  실패 기준: {', '.join(fails)}"])
+
+
+def analyze(df, i, name, code, is_mine):
+    """i 번째 봉 판정. (날짜, 결과 dict 또는 None). i 뒤의 봉은 보지 않는다(소급 채점에 같은 함수를 쓴다)."""
+    val20 = float((df["Close"] * df["Volume"]).iloc[max(0, i - 19):i + 1].mean())
+    val1 = float(df["Close"].iloc[i] * df["Volume"].iloc[i])
+    floor = MIN_VALUE_MINE if is_mine else MIN_VALUE_MARKET
+    day = str(df.index[i].date())
+    if val20 < floor and val1 < floor * 3:
+        return day, None
+    sig, vol_x = signals(df, i) if i >= 119 else ([], round(float(df["Volume"].iloc[i] / df["VMA20"].iloc[i - 1]), 1))
+    reb = None if sig else rebound(df, i, vol_x)
+    if not sig and not reb:
+        return day, None
+    note, score = rsi_note(df, i, vol_x) if sig else ("", 0)
+    box = plan(df, i, [f for *_, f in sig] if sig else [])
+    gc, up = turn_info(df, i)
+    vprev = float(df["Close"].iloc[i - 1] * df["Volume"].iloc[i - 1])
+    val_x = round(val1 / vprev, 1) if vprev > 0 else 0.0
+    vnotes, vscore = vol_review(df, i, [x[0] for x in sig])
+    return day, {
+        "name": name, "code": code, "mine": is_mine, "close": int(df["Close"].iloc[i]),
+        "chg": round(float(df["chg"].iloc[i]), 1), "vol_x": vol_x, "val20_eok": round(val20 / 1e8),
+        "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i]), "rebound": reb, "plan": box, "gc5_20": gc, "from_bottom": up, "val_x": val_x,
+        "vol_notes": vnotes, "vol_score": vscore}
 
 
 def main(mode):
@@ -426,28 +455,7 @@ def main(mode):
             df = load(r["Code"], mode, today)
             if len(df) < 25:
                 return None
-            i = len(df) - 1
-            val20 = float((df["Close"] * df["Volume"]).iloc[-20:].mean())
-            val1 = float(df["Close"].iloc[i] * df["Volume"].iloc[i])
-            is_mine = r["Name"] in mine
-            floor = MIN_VALUE_MINE if is_mine else MIN_VALUE_MARKET
-            if val20 < floor and val1 < floor * 3:
-                return str(df.index[i].date()), None
-            sig, vol_x = signals(df, i) if len(df) >= 120 else ([], round(float(df["Volume"].iloc[i] / df["VMA20"].iloc[i - 1]), 1))
-            reb = None if sig else rebound(df, i, vol_x)
-            if not sig and not reb:
-                return str(df.index[i].date()), None
-            note, score = rsi_note(df, i, vol_x) if sig else ("", 0)
-            box = plan(df, i, [f for *_, f in sig] if sig else [])
-            gc, up = turn_info(df, i)
-            vprev = float(df["Close"].iloc[i - 1] * df["Volume"].iloc[i - 1])
-            val_x = round(val1 / vprev, 1) if vprev > 0 else 0.0
-            vnotes, vscore = vol_review(df, i, [x[0] for x in sig])
-            return str(df.index[i].date()), {
-                "name": r["Name"], "code": r["Code"], "mine": is_mine, "close": int(df["Close"].iloc[i]),
-                "chg": round(float(df["chg"].iloc[i]), 1), "vol_x": vol_x, "val20_eok": round(val20 / 1e8),
-                "sig": sig, "rsi": note, "rsi_score": score, "time_high": int(df["High"].iloc[i]), "rebound": reb, "plan": box, "gc5_20": gc, "from_bottom": up, "val_x": val_x,
-                "vol_notes": vnotes, "vol_score": vscore}
+            return analyze(df, len(df) - 1, r["Name"], r["Code"], r["Name"] in mine)
         except Exception as e:
             print(f"{r['Name']} failed: {e!r}", file=sys.stderr)
             return None
@@ -457,10 +465,25 @@ def main(mode):
     asof = max(d for d, _ in res)
     found = [h for d, h in res if h and d == asof]
     hits = [h for h in found if h["sig"]]
-    rebs = sorted([h for h in found if h["rebound"]],
-                  key=lambda h: (not h["mine"], -h["rebound"]["rsi_score"], -len(h["rebound"]["trig"]), -h["vol_x"]))
+    rebs = [h for h in found if h["rebound"]]
+
+    # 2026-12-10 justin: 지난 추천의 1~3거래일 성과를 채점하고, 성적 나쁜 기법·조건은 거르고 순위에 반영한다.
+    track = T.load_track()
+    last_day = today if (now.hour, now.minute) >= (15, 40) else today - timedelta(days=1)
+    T.update(track, last_day)
+    st = T.stats(T.backfill_records() + track["picks"])
+    bad = T.bad_keys(st)
+    for h in hits + rebs:
+        T.annotate(h, st, bad)
+    # 알림에 나올 수 있었던 것만 '뺀 종목'으로 알린다 (아침은 베스트 조건 통과분, 오후는 기법 성립분)
+    dropped = [h for h in (hits + rebs if mode == "am" else hits) if h["perf_bad"] and not h["mine"]
+               and (mode != "am" or best_score(h) is not None)]
+    hits = [h for h in hits if h["mine"] or not h["perf_bad"]]
+    rebs = [h for h in rebs if h["mine"] or not h["perf_bad"]]
+
+    rebs = sorted(rebs, key=lambda h: (not h["mine"], -h["perf"], -h["rebound"]["rsi_score"], -len(h["rebound"]["trig"]), -h["vol_x"]))
     order = {"밥그릇 3번": 0, "112·224": 1, "지분": 2, "역매공파": 3, "5선 전환": 4, "과매도 탈출": 5, "256": 6, "오돌이": 7}
-    key = lambda h: (-len(h["sig"]), min(order[s[0]] for s in h["sig"]), -h.get("vol_score", 0), -h["rsi_score"], -h["vol_x"])
+    key = lambda h: (-(len(h["sig"]) + h["perf"]), min(order[s[0]] for s in h["sig"]), -h.get("vol_score", 0), -h["rsi_score"], -h["vol_x"])
     my = sorted([h for h in hits if h["mine"]], key=key)
     mk = sorted([h for h in hits if not h["mine"]], key=key)
 
@@ -471,6 +494,9 @@ def main(mode):
     if intraday:
         label, basis = "오후 장중", f"{pd.Timestamp(asof):%m/%d} {now:%H:%M} 장중 시세 기준, 종가 아님"
     lines = [f"[{label}] 단테 기법 발굴 ({basis}, {len(res)}종목 확인)"]
+    perf_lines = T.summary(track, st, bad)
+    if dropped:
+        perf_lines.append(f"성적 미달 조건이라 뺀 종목 {len(dropped)}개: " + ", ".join(h["name"] for h in dropped[:8]) + (" 등" if len(dropped) > 8 else ""))
     lines.append("관심종목" + ("" if my else ": 새로 성립한 기법 없음"))
     lines += [fmt_hit(h) for h in my]
     if mk:
@@ -478,10 +504,10 @@ def main(mode):
         lines.append("관심종목 밖" + more)
         lines += [fmt_hit(h) for h in mk[:MARKET_MAX]]
     if mode == "am":
-        pool = sorted([h for h in hits + rebs if best_score(h) is not None], key=lambda h: (-best_score(h), -h["vol_x"]))
+        pool = sorted([h for h in hits + rebs if best_score(h) is not None], key=lambda h: (-best_score(h) - h["perf"], -h["vol_x"]))
         best = pool[:BEST_MAX]
         for h in best:
-            h["best_score"] = best_score(h)
+            h["best_score"] = round(best_score(h) + h["perf"], 2)
             h["turn"] = turn_text(h)
         lines = [lines[0].replace("단테 기법 발굴", f"단테 베스트 {len(best)}").replace("종목 확인)", f"종목 중 후보 {len(pool)}개, 5/20 골든크로스 초입 우선, 거래대금 전일 대비 {VAL_X_MIN}배 이상만, 바닥 대비 +{LATE_PCT}% 넘은 종목 제외)")]
         if not best:
@@ -491,15 +517,68 @@ def main(mode):
             txt = txt.replace("• ", f"{k}. " + ("★" if h["mine"] else ""), 1)
             head, rest = txt.split("\n", 1)
             lines.append(f"{head}\n  전환: {turn_text(h)}\n{rest}")
+    lines[1:1] = perf_lines
+    shown = best if mode == "am" else my + mk[:MARKET_MAX]
+    T.record(track, shown, asof, mode, intraday, now.isoformat(timespec="minutes"))
+    T.save_track(track)
 
     out = ROOT / "reports" / "dante"
     out.mkdir(parents=True, exist_ok=True)
     data = {"mode": mode, "intraday": intraday, "asof": asof, "generated": now.isoformat(timespec="minutes"), "message": "\n".join(lines),
-            "checked": len(res), "hits": my + mk, "rebounds": rebs}
+            "checked": len(res), "hits": my + mk, "rebounds": rebs, "perf_lines": perf_lines,
+            "perf_base": st["base"], "perf_bad_keys": sorted(bad), "dropped": [h["name"] for h in dropped]}
     if mode == "am":
         data["best"] = best
     (out / "latest.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(data["message"])
+
+
+def _bf_one(arg):
+    code, name, is_mine, today, days = arg
+    try:
+        df = load(code, "am", today)  # 오늘 봉 제외: 확정 봉만
+    except Exception as e:
+        print(f"{name} failed: {e!r}", file=sys.stderr)
+        return []
+    out = []
+    n = len(df)
+    for i in range(max(25, n - T.H - days), n - T.H):
+        try:
+            day, h = analyze(df, i, name, code, is_mine)
+        except Exception:
+            continue
+        if not h:
+            continue
+        e, st, g = T.stop_target(h)
+        out.append({"asof": day, "code": code, "name": name, "mine": is_mine, "kind": T.kind_of(h), "feat": T.feat_of(h),
+                    "best": best_score(h) is not None, "entry": e, "stop": st, "target": g,
+                    "res": T.grade(df.iloc[i + 1:], e, st, g)})
+    return out
+
+
+def backfill(days=60):
+    """최근 days 거래일 동안 기법·바닥 반등이 성립한 모든 봉을 3거래일 뒤까지 채점해 reports/dante/backfill.json 에 남긴다."""
+    from concurrent.futures import ProcessPoolExecutor
+    now = datetime.now(KST)
+    uni = universe()
+    mine = set(watchlist())
+    args = [(r["Code"], r["Name"], r["Name"] in mine, now.date(), days) for _, r in uni.iterrows()]
+    with ProcessPoolExecutor(4) as ex:
+        recs = [x for part in ex.map(_bf_one, args, chunksize=16) for x in part]
+    st = T.stats(recs)
+    best = T.stats([r for r in recs if r["best"]])
+    T.BACKFILL.write_text(json.dumps({"generated": now.isoformat(timespec="minutes"), "days": days, "stats": st,
+                                      "best_stats": best, "recs": recs}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"소급 {len(recs)}건, 3일 뒤 상승 {st['base'] * 100:.1f}%, 평균 {st.get('avg', 0):+.2f}%")
+    print(f"아침 베스트 조건 통과분 {best['n']}건, 상승 {best['base'] * 100:.1f}%, 평균 {best.get('avg', 0):+.2f}%")
+    for k, v in sorted(st["keys"].items(), key=lambda kv: -kv[1]["rate"]):
+        print(f"{k:16s} n={v['n']:5d} 상승 {v['rate'] * 100:5.1f}% 평균 {v['avg']:+6.2f}% 손절 {v['stop'] * 100:4.1f}%")
+    print("제외 조건:", sorted(T.bad_keys(st)))
+    # 실제 알림 기록도 같이 채점해 둔다
+    track = T.load_track()
+    T.update(track, now.date() - timedelta(days=1))
+    T.save_track(track)
+    print("\n".join(T.summary(track, T.stats(recs + track["picks"]), T.bad_keys(T.stats(recs + track["picks"])))))
 
 
 def backtest(days, names):
@@ -546,6 +625,8 @@ def diag():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "diag":
         diag()
+    elif len(sys.argv) > 1 and sys.argv[1] == "backfill":
+        backfill(int(sys.argv[2]) if len(sys.argv) > 2 else 60)
     elif len(sys.argv) > 1 and sys.argv[1] == "backtest":
         backtest(int(sys.argv[2]), sys.argv[3:])
     else:

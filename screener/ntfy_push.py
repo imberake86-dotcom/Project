@@ -78,6 +78,8 @@ def box(h, reb=False):
         lines.append(f"· {rsi}")
     for v in h.get("vol_notes") or []:
         lines.append(f"· {v}")
+    if h.get("perf_note"):
+        lines.append(f"· {h['perf_note']}")
     lines.append(f"· 5거래일 안에 종가 {h['time_high']:,} 못 넘으면 실패")
     return title, "\n".join(lines)
 
@@ -108,6 +110,8 @@ def boxes(topic, d):
     else:
         head = f"관심종목 {len(mine)}개 · 관심 밖 {len(mk)}개" + (f" · 바닥 반등 {len(rebs)}개" if rebs else "")
     summary = head + f"\n{d['checked']}종목 확인. 종목별 알림을 눌러 보세요."
+    if d.get("perf_lines"):
+        summary += "\n" + "\n".join(d["perf_lines"])
     send(topic, f"[{label}] 단테 {date} " + ("장중 시세 기준" if d.get("intraday") else "종가 기준"), summary if items else "오늘은 조건을 모두 채운 종목이 없습니다", 3, ["bell"])
 
 
