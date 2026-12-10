@@ -517,7 +517,8 @@ def main(mode):
             txt = txt.replace("• ", f"{k}. " + ("★" if h["mine"] else ""), 1)
             head, rest = txt.split("\n", 1)
             lines.append(f"{head}\n  전환: {turn_text(h)}\n{rest}")
-    lines[1:1] = perf_lines
+    recap_lines = T.recap(track, mode)
+    lines[1:1] = perf_lines + recap_lines
     shown = best if mode == "am" else my + mk[:MARKET_MAX]
     T.record(track, shown, asof, mode, intraday, now.isoformat(timespec="minutes"))
     T.save_track(track)
@@ -525,7 +526,7 @@ def main(mode):
     out = ROOT / "reports" / "dante"
     out.mkdir(parents=True, exist_ok=True)
     data = {"mode": mode, "intraday": intraday, "asof": asof, "generated": now.isoformat(timespec="minutes"), "message": "\n".join(lines),
-            "checked": len(res), "hits": my + mk, "rebounds": rebs, "perf_lines": perf_lines,
+            "checked": len(res), "hits": my + mk, "rebounds": rebs, "perf_lines": perf_lines, "recap_lines": recap_lines,
             "perf_base": st["base"], "perf_bad_keys": sorted(bad), "dropped": [h["name"] for h in dropped]}
     if mode == "am":
         data["best"] = best

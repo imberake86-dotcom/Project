@@ -219,3 +219,31 @@ def summary(t, st, bad):
         drop = f", 제외 조건: {', '.join(sorted(bad))}" if bad else ""
         lines.append(f"순위에 과거 성적 반영(소급·실제 {st['n']}건, 3일 뒤 상승 평균 {st['base'] * 100:.0f}%){drop}")
     return lines
+
+
+def recap(t, mode):
+    """3거래일 채점이 가장 최근 거래일로 막 끝난 같은 모드 추천의 등락 정리 (2026-12-10 justin 요청)."""
+    days = [r["d"] for p in t["picks"] for r in (p.get("res") or {}).values()]
+    if not days:
+        return []
+    last = max(days)
+    ps = [p for p in t["picks"] if p["mode"] == mode and done(p) and p["res"][str(H)]["d"] == last]
+    if not ps:
+        return []
+    ps.sort(key=lambda p: -p["res"][str(H)]["ret"])
+    rets = [p["res"][str(H)]["ret"] for p in ps]
+    up = sum(r > 0 for r in rets)
+    stops = sum(p["res"][str(H)]["exit"] == "손절" for p in ps)
+    asof = min(p["asof"] for p in ps)
+    when = f"{asof[5:].replace('-', '/')} " + ("종가 기준 아침 추천" if mode == "am" else "오후 추천")
+    lines = [f"3거래일 전 추천 결과 ({when}, 진입가 매수 가정): 상승 {up}/{len(ps)}건, 평균 {sum(rets) / len(rets):+.1f}%, 손절 {stops}건"]
+    for p in ps:
+        path = []
+        for k in range(1, H + 1):
+            r = p["res"][str(k)]
+            path.append(f"{k}일 {r['ret']:+.1f}%")
+            if r["exit"]:
+                path[-1] += f" {r['exit']}"
+                break
+        lines.append(f"• {'★' if p.get('mine') else ''}{p['name']} 진입 {p['entry']:,}: {', '.join(path)}")
+    return lines

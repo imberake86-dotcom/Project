@@ -104,6 +104,9 @@ def boxes(topic, d):
     for (title, body, prio), h in reversed(list(zip(items, seq))):
         send(topic, title, body, prio, ["chart_with_upwards_trend"] if prio >= 3 else ["mag"],
              f"https://m.stock.naver.com/domestic/stock/{h['code']}/total")
+    if d.get("recap_lines"):  # 3거래일 전 추천 결과 (2026-12-10 justin)
+        rc = d["recap_lines"]
+        send(topic, "3거래일 전 추천 결과", "\n".join(rc)[:3800], 3, ["memo"])
     date = d["asof"][5:].replace("-", "/")
     if "best" in d:
         head = f"베스트 {len(seq)}개 (추세 전환 자리 우선, ★ 관심종목 {len(mine)}개)"
