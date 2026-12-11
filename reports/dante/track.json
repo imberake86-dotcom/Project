@@ -13942,6 +13942,320 @@
 "stop": 12770,
 "target": 14333,
 "res": {}
+},
+{
+"id": "2026-12-11-pm-200880",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "200880",
+"name": "서연이화",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 30.7,
+"chg": 7.3,
+"rsi": 65,
+"gc": 2,
+"from_bottom": 30,
+"val_x": 42.1,
+"vol_score": 0
+},
+"entry": 10310,
+"stop": 8896,
+"target": 10644,
+"res": {}
+},
+{
+"id": "2026-12-11-pm-199430",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "199430",
+"name": "케이엔알시스템",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"112·224",
+"지분"
+],
+"feat": {
+"vol_x": 5.3,
+"chg": 12.7,
+"rsi": 67,
+"gc": null,
+"from_bottom": 70,
+"val_x": 3.6,
+"vol_score": 1
+},
+"entry": 19910,
+"stop": 19808,
+"target": 20800,
+"res": {}
+},
+{
+"id": "2026-12-11-pm-058730",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "058730",
+"name": "다스코",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 16.1,
+"chg": 4.0,
+"rsi": 58,
+"gc": 6,
+"from_bottom": 24,
+"val_x": 43.5,
+"vol_score": 0
+},
+"entry": 2850,
+"stop": 2594,
+"target": 3247,
+"res": {}
+},
+{
+"id": "2026-12-11-pm-486990",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "486990",
+"name": "노타",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 3.9,
+"chg": 10.4,
+"rsi": 64,
+"gc": 8,
+"from_bottom": 62,
+"val_x": 3.6,
+"vol_score": 1
+},
+"entry": 16750,
+"stop": 13430,
+"target": 23390,
+"res": {}
+},
+{
+"id": "2026-12-11-pm-066910",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "066910",
+"name": "손오공",
+"mine": false,
+"kind": [
+"역매공파"
+],
+"feat": {
+"vol_x": 54.4,
+"chg": 8.8,
+"rsi": 74,
+"gc": 6,
+"from_bottom": 60,
+"val_x": 6.1,
+"vol_score": 0
+},
+"entry": 1846,
+"stop": 1558,
+"target": 2403,
+"res": {}
+},
+{
+"id": "2026-12-11-pm-218410",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "218410",
+"name": "RFHIC",
+"mine": false,
+"kind": [
+"오돌이"
+],
+"feat": {
+"vol_x": 1.2,
+"chg": 5.3,
+"rsi": 58,
+"gc": null,
+"from_bottom": 106,
+"val_x": 1.2,
+"vol_score": 0
+},
+"entry": 71000,
+"stop": 63100,
+"target": 77500,
+"res": {}
+},
+{
+"id": "2026-12-11-pm-204270",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "204270",
+"name": "제이앤티씨",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.5,
+"chg": 0.1,
+"rsi": 49,
+"gc": 0,
+"from_bottom": 24,
+"val_x": 0.6,
+"vol_score": -1
+},
+"entry": 16880,
+"stop": 16482,
+"target": 18246,
+"res": {}
+},
+{
+"id": "2026-12-11-pm-053350",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "053350",
+"name": "이니텍",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.8,
+"chg": 0.2,
+"rsi": 51,
+"gc": 0,
+"from_bottom": 55,
+"val_x": 0.8,
+"vol_score": -1
+},
+"entry": 5080,
+"stop": 4897,
+"target": 6670,
+"res": {}
+},
+{
+"id": "2026-12-11-pm-403850",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "403850",
+"name": "더핑크퐁컴퍼니",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 5.3,
+"chg": 1.4,
+"rsi": 70,
+"gc": 6,
+"from_bottom": 36,
+"val_x": 0.6,
+"vol_score": 1
+},
+"entry": 13300,
+"stop": 11732,
+"target": 14190,
+"res": {}
+},
+{
+"id": "2026-12-11-pm-304100",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "304100",
+"name": "솔트룩스",
+"mine": false,
+"kind": [
+"밥그릇 3번"
+],
+"feat": {
+"vol_x": 10.2,
+"chg": 6.5,
+"rsi": 73,
+"gc": 8,
+"from_bottom": 87,
+"val_x": 4.1,
+"vol_score": 0
+},
+"entry": 18240,
+"stop": 17956,
+"target": 19930,
+"res": {}
+},
+{
+"id": "2026-12-11-pm-438700",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "438700",
+"name": "버넥트",
+"mine": false,
+"kind": [
+"역매공파"
+],
+"feat": {
+"vol_x": 7.8,
+"chg": 0.9,
+"rsi": 71,
+"gc": 2,
+"from_bottom": 73,
+"val_x": 0.9,
+"vol_score": 1
+},
+"entry": 1703,
+"stop": 1554,
+"target": 2001,
+"res": {}
+},
+{
+"id": "2026-12-11-pm-354320",
+"asof": "2026-12-11",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-11T14:18+09:00",
+"code": "354320",
+"name": "알멕",
+"mine": false,
+"kind": [
+"112·224"
+],
+"feat": {
+"vol_x": 1.5,
+"chg": 7.3,
+"rsi": 64,
+"gc": 8,
+"from_bottom": 98,
+"val_x": 1.5,
+"vol_score": -1
+},
+"entry": 52600,
+"stop": 37196,
+"target": 54359,
+"res": {}
 }
 ]
 }
