@@ -14754,6 +14754,324 @@
 "stop": 1556,
 "target": 2402,
 "res": {}
+},
+{
+"id": "2026-12-14-pm-025540",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "025540",
+"name": "한국단자",
+"mine": false,
+"kind": [
+"256",
+"5선 전환"
+],
+"feat": {
+"vol_x": 4.7,
+"chg": 13.1,
+"rsi": 74,
+"gc": 5,
+"from_bottom": 41,
+"val_x": 3.0,
+"vol_score": 1
+},
+"entry": 56800,
+"stop": 50793,
+"target": 66362,
+"res": {}
+},
+{
+"id": "2026-12-14-pm-039420",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "039420",
+"name": "케이엘넷",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"112·224",
+"오돌이"
+],
+"feat": {
+"vol_x": 29.5,
+"chg": 4.7,
+"rsi": 63,
+"gc": null,
+"from_bottom": 21,
+"val_x": 268.2,
+"vol_score": 1
+},
+"entry": 2795,
+"stop": 2731,
+"target": 2935,
+"res": {}
+},
+{
+"id": "2026-12-14-pm-330730",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "330730",
+"name": "스톤브릿지벤처스",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"지분"
+],
+"feat": {
+"vol_x": 12.7,
+"chg": 17.5,
+"rsi": 72,
+"gc": null,
+"from_bottom": 52,
+"val_x": 5.8,
+"vol_score": 0
+},
+"entry": 5640,
+"stop": 5224,
+"target": 6472,
+"res": {}
+},
+{
+"id": "2026-12-14-pm-298380",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "298380",
+"name": "에이비엘바이오",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 2.2,
+"chg": 19.9,
+"rsi": 60,
+"gc": null,
+"from_bottom": 61,
+"val_x": 2.3,
+"vol_score": 1
+},
+"entry": 52100,
+"stop": 42998,
+"target": 59262,
+"res": {}
+},
+{
+"id": "2026-12-14-pm-071090",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "071090",
+"name": "하이스틸",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 25.2,
+"chg": 14.8,
+"rsi": 65,
+"gc": 5,
+"from_bottom": 35,
+"val_x": 38.3,
+"vol_score": 0
+},
+"entry": 3140,
+"stop": 2662,
+"target": 3306,
+"res": {}
+},
+{
+"id": "2026-12-14-pm-389140",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "389140",
+"name": "포바이포",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 6.7,
+"chg": 14.2,
+"rsi": 52,
+"gc": 0,
+"from_bottom": 37,
+"val_x": 5.2,
+"vol_score": 1
+},
+"entry": 3985,
+"stop": 3731,
+"target": 4696,
+"res": {}
+},
+{
+"id": "2026-12-14-pm-204270",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "204270",
+"name": "제이앤티씨",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 3.6,
+"chg": 10.6,
+"rsi": 61,
+"gc": 1,
+"from_bottom": 43,
+"val_x": 3.3,
+"vol_score": 1
+},
+"entry": 19550,
+"stop": 16606,
+"target": 20289,
+"res": {}
+},
+{
+"id": "2026-12-14-pm-389260",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "389260",
+"name": "대명에너지",
+"mine": false,
+"kind": [
+"역매공파",
+"5선 전환"
+],
+"feat": {
+"vol_x": 1.1,
+"chg": 5.4,
+"rsi": 63,
+"gc": 1,
+"from_bottom": 40,
+"val_x": 0.3,
+"vol_score": -1
+},
+"entry": 13950,
+"stop": 12486,
+"target": 16057,
+"res": {}
+},
+{
+"id": "2026-12-14-pm-377300",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "377300",
+"name": "카카오페이",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 2.3,
+"chg": 8.0,
+"rsi": 60,
+"gc": null,
+"from_bottom": 23,
+"val_x": 2.7,
+"vol_score": 1
+},
+"entry": 37300,
+"stop": 34280,
+"target": 39062,
+"res": {}
+},
+{
+"id": "2026-12-14-pm-011330",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "011330",
+"name": "유니켐",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"112·224"
+],
+"feat": {
+"vol_x": 8.7,
+"chg": 14.9,
+"rsi": 66,
+"gc": null,
+"from_bottom": 76,
+"val_x": 12.3,
+"vol_score": 1
+},
+"entry": 6700,
+"stop": 6613,
+"target": 7337,
+"res": {}
+},
+{
+"id": "2026-12-14-pm-475960",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "475960",
+"name": "토모큐브",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 1.6,
+"chg": 15.2,
+"rsi": 60,
+"gc": 7,
+"from_bottom": 57,
+"val_x": 4.4,
+"vol_score": -1
+},
+"entry": 29550,
+"stop": 23994,
+"target": 40259,
+"res": {}
+},
+{
+"id": "2026-12-14-pm-445680",
+"asof": "2026-12-14",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-14T14:18+09:00",
+"code": "445680",
+"name": "큐리옥스바이오시스템즈",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.7,
+"chg": 10.7,
+"rsi": 51,
+"gc": 0,
+"from_bottom": 31,
+"val_x": 1.0,
+"vol_score": -1
+},
+"entry": 46450,
+"stop": 43512,
+"target": 52728,
+"res": {}
 }
 ]
 }
