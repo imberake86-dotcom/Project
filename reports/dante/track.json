@@ -15605,6 +15605,326 @@
 "stop": 2731,
 "target": 2935,
 "res": {}
+},
+{
+"id": "2026-12-15-pm-0011A0",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "0011A0",
+"name": "액스비스",
+"mine": false,
+"kind": [
+"256",
+"오돌이"
+],
+"feat": {
+"vol_x": 12.4,
+"chg": 17.9,
+"rsi": 62,
+"gc": null,
+"from_bottom": 49,
+"val_x": 44.2,
+"vol_score": 1
+},
+"entry": 10390,
+"stop": 8700,
+"target": 11901,
+"res": {}
+},
+{
+"id": "2026-12-15-pm-053580",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "053580",
+"name": "웹케시",
+"mine": false,
+"kind": [
+"256",
+"5선 전환",
+"오돌이"
+],
+"feat": {
+"vol_x": 53.5,
+"chg": 32.0,
+"rsi": 76,
+"gc": 8,
+"from_bottom": 55,
+"val_x": 92.4,
+"vol_score": 1
+},
+"entry": 8460,
+"stop": 6612,
+"target": 12156,
+"res": {}
+},
+{
+"id": "2026-12-15-pm-065500",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "065500",
+"name": "오리엔트정공",
+"mine": false,
+"kind": [
+"역매공파",
+"5선 전환"
+],
+"feat": {
+"vol_x": 42.7,
+"chg": 17.8,
+"rsi": 68,
+"gc": 0,
+"from_bottom": 63,
+"val_x": 5.5,
+"vol_score": 0
+},
+"entry": 2385,
+"stop": 1983,
+"target": 3298,
+"res": {}
+},
+{
+"id": "2026-12-15-pm-462860",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "462860",
+"name": "더즌",
+"mine": false,
+"kind": [
+"256",
+"5선 전환"
+],
+"feat": {
+"vol_x": 39.1,
+"chg": 31.4,
+"rsi": 76,
+"gc": null,
+"from_bottom": 67,
+"val_x": 49.0,
+"vol_score": 0
+},
+"entry": 2910,
+"stop": 2315,
+"target": 3249,
+"res": {}
+},
+{
+"id": "2026-12-15-pm-002630",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "002630",
+"name": "오리엔트바이오",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 61.8,
+"chg": 30.1,
+"rsi": 74,
+"gc": 0,
+"from_bottom": 45,
+"val_x": 18.4,
+"vol_score": 0
+},
+"entry": 1542,
+"stop": 1176,
+"target": 1651,
+"res": {}
+},
+{
+"id": "2026-12-15-pm-101730",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "101730",
+"name": "위메이드맥스",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 10.1,
+"chg": 11.8,
+"rsi": 58,
+"gc": null,
+"from_bottom": 33,
+"val_x": 50.0,
+"vol_score": 0
+},
+"entry": 4255,
+"stop": 3925,
+"target": 4431,
+"res": {}
+},
+{
+"id": "2026-12-15-pm-004540",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "004540",
+"name": "깨끗한나라",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"112·224"
+],
+"feat": {
+"vol_x": 3.3,
+"chg": 18.0,
+"rsi": 64,
+"gc": null,
+"from_bottom": 76,
+"val_x": 10.7,
+"vol_score": 1
+},
+"entry": 1815,
+"stop": 1572,
+"target": 2140,
+"res": {}
+},
+{
+"id": "2026-12-15-pm-475580",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "475580",
+"name": "에이럭스",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 44.9,
+"chg": 5.4,
+"rsi": 64,
+"gc": 9,
+"from_bottom": 31,
+"val_x": 102.3,
+"vol_score": 0
+},
+"entry": 6390,
+"stop": 5686,
+"target": 6698,
+"res": {}
+},
+{
+"id": "2026-12-15-pm-380550",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "380550",
+"name": "뉴로핏",
+"mine": false,
+"kind": [
+"역매공파",
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.4,
+"chg": 1.2,
+"rsi": 60,
+"gc": null,
+"from_bottom": 50,
+"val_x": 0.8,
+"vol_score": -1
+},
+"entry": 6490,
+"stop": 6170,
+"target": 6961,
+"res": {}
+},
+{
+"id": "2026-12-15-pm-200880",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "200880",
+"name": "서연이화",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 4.9,
+"chg": 7.1,
+"rsi": 67,
+"gc": 4,
+"from_bottom": 34,
+"val_x": 2.1,
+"vol_score": 1
+},
+"entry": 10650,
+"stop": 9912,
+"target": 12255,
+"res": {}
+},
+{
+"id": "2026-12-15-pm-234340",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "234340",
+"name": "헥토파이낸셜",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"112·224"
+],
+"feat": {
+"vol_x": 3.7,
+"chg": 8.0,
+"rsi": 72,
+"gc": null,
+"from_bottom": 58,
+"val_x": 3.3,
+"vol_score": 1
+},
+"entry": 24400,
+"stop": 23578,
+"target": 26800,
+"res": {}
+},
+{
+"id": "2026-12-15-pm-327260",
+"asof": "2026-12-15",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-15T14:18+09:00",
+"code": "327260",
+"name": "RF머트리얼즈",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 1.1,
+"chg": 2.8,
+"rsi": 53,
+"gc": 0,
+"from_bottom": 53,
+"val_x": 2.0,
+"vol_score": -1
+},
+"entry": 31350,
+"stop": 28700,
+"target": 33652,
+"res": {}
 }
 ]
 }
