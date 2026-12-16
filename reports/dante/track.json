@@ -16457,6 +16457,321 @@
 "stop": 5313,
 "target": 5798,
 "res": {}
+},
+{
+"id": "2026-12-16-pm-039610",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "039610",
+"name": "화성밸브",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"256",
+"5선 전환"
+],
+"feat": {
+"vol_x": 35.8,
+"chg": 23.1,
+"rsi": 70,
+"gc": null,
+"from_bottom": 49,
+"val_x": 127.3,
+"vol_score": 0
+},
+"entry": 7290,
+"stop": 6934,
+"target": 8850,
+"res": {}
+},
+{
+"id": "2026-12-16-pm-054450",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "054450",
+"name": "텔레칩스",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 56.2,
+"chg": 15.1,
+"rsi": 67,
+"gc": null,
+"from_bottom": 35,
+"val_x": 213.0,
+"vol_score": 0
+},
+"entry": 9130,
+"stop": 7634,
+"target": 11358,
+"res": {}
+},
+{
+"id": "2026-12-16-pm-950200",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "950200",
+"name": "소마젠",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 129.2,
+"chg": 17.1,
+"rsi": 61,
+"gc": 0,
+"from_bottom": 24,
+"val_x": 83.9,
+"vol_score": 0
+},
+"entry": 2805,
+"stop": 2518,
+"target": 2901,
+"res": {}
+},
+{
+"id": "2026-12-16-pm-396270",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "396270",
+"name": "넥스트칩",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 40.7,
+"chg": 29.3,
+"rsi": 69,
+"gc": null,
+"from_bottom": 61,
+"val_x": 85.5,
+"vol_score": 0
+},
+"entry": 1937,
+"stop": 1482,
+"target": 2847,
+"res": {}
+},
+{
+"id": "2026-12-16-pm-008970",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "008970",
+"name": "KBI동양철관",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"256"
+],
+"feat": {
+"vol_x": 43.3,
+"chg": 29.8,
+"rsi": 75,
+"gc": null,
+"from_bottom": 61,
+"val_x": 74.3,
+"vol_score": 0
+},
+"entry": 1461,
+"stop": 1416,
+"target": 1894,
+"res": {}
+},
+{
+"id": "2026-12-16-pm-071090",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "071090",
+"name": "하이스틸",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 28.3,
+"chg": 11.5,
+"rsi": 69,
+"gc": 7,
+"from_bottom": 41,
+"val_x": 18.6,
+"vol_score": 0
+},
+"entry": 3285,
+"stop": 2695,
+"target": 4270,
+"res": {}
+},
+{
+"id": "2026-12-16-pm-370090",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "370090",
+"name": "퓨런티어",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 28.7,
+"chg": 22.9,
+"rsi": 75,
+"gc": null,
+"from_bottom": 69,
+"val_x": 63.7,
+"vol_score": 0
+},
+"entry": 6070,
+"stop": 4429,
+"target": 8290,
+"res": {}
+},
+{
+"id": "2026-12-16-pm-0007C0",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "0007C0",
+"name": "아크릴",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 3.6,
+"chg": 8.0,
+"rsi": 62,
+"gc": null,
+"from_bottom": 51,
+"val_x": 2.8,
+"vol_score": 1
+},
+"entry": 14930,
+"stop": 12436,
+"target": 19918,
+"res": {}
+},
+{
+"id": "2026-12-16-pm-098120",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "098120",
+"name": "마이크로컨텍솔",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.9,
+"chg": 11.9,
+"rsi": 51,
+"gc": 0,
+"from_bottom": 26,
+"val_x": 2.0,
+"vol_score": -1
+},
+"entry": 35850,
+"stop": 32188,
+"target": 39079,
+"res": {}
+},
+{
+"id": "2026-12-16-pm-448710",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "448710",
+"name": "코츠테크놀로지",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 36.7,
+"chg": 27.8,
+"rsi": 76,
+"gc": 9,
+"from_bottom": 49,
+"val_x": 58.7,
+"vol_score": 0
+},
+"entry": 11570,
+"stop": 8949,
+"target": 12670,
+"res": {}
+},
+{
+"id": "2026-12-16-pm-025560",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "025560",
+"name": "미래산업",
+"mine": false,
+"kind": [
+"오돌이"
+],
+"feat": {
+"vol_x": 2.3,
+"chg": 13.2,
+"rsi": 54,
+"gc": 9,
+"from_bottom": 46,
+"val_x": 5.0,
+"vol_score": 1
+},
+"entry": 6010,
+"stop": 5090,
+"target": 6996,
+"res": {}
+},
+{
+"id": "2026-12-16-pm-170920",
+"asof": "2026-12-16",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-16T14:18+09:00",
+"code": "170920",
+"name": "엘티씨",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.8,
+"chg": 8.1,
+"rsi": 58,
+"gc": null,
+"from_bottom": 65,
+"val_x": 1.6,
+"vol_score": -1
+},
+"entry": 38700,
+"stop": 35070,
+"target": 41161,
+"res": {}
 }
 ]
 }
