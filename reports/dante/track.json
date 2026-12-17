@@ -17266,6 +17266,320 @@
 "stop": 1003,
 "target": 1310,
 "res": {}
+},
+{
+"id": "2026-12-17-pm-000370",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "000370",
+"name": "한화손해보험",
+"mine": false,
+"kind": [
+"256",
+"오돌이"
+],
+"feat": {
+"vol_x": 7.1,
+"chg": 10.2,
+"rsi": 64,
+"gc": null,
+"from_bottom": 33,
+"val_x": 3.8,
+"vol_score": 1
+},
+"entry": 7220,
+"stop": 6690,
+"target": 7566,
+"res": {}
+},
+{
+"id": "2026-12-17-pm-033240",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "033240",
+"name": "자화전자",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 10.7,
+"chg": 28.7,
+"rsi": 68,
+"gc": null,
+"from_bottom": 74,
+"val_x": 18.7,
+"vol_score": 0
+},
+"entry": 21500,
+"stop": 16026,
+"target": 22266,
+"res": {}
+},
+{
+"id": "2026-12-17-pm-317240",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "317240",
+"name": "TS트릴리온",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 3.4,
+"chg": 19.2,
+"rsi": 60,
+"gc": 1,
+"from_bottom": 72,
+"val_x": 11.1,
+"vol_score": 1
+},
+"entry": 5460,
+"stop": 4404,
+"target": 5947,
+"res": {}
+},
+{
+"id": "2026-12-17-pm-122640",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "122640",
+"name": "예스티",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 2.3,
+"chg": 15.7,
+"rsi": 64,
+"gc": 0,
+"from_bottom": 76,
+"val_x": 3.9,
+"vol_score": 1
+},
+"entry": 30250,
+"stop": 24762,
+"target": 39270,
+"res": {}
+},
+{
+"id": "2026-12-17-pm-459510",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "459510",
+"name": "나우로보틱스",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 4.1,
+"chg": 6.2,
+"rsi": 56,
+"gc": null,
+"from_bottom": 36,
+"val_x": 2.7,
+"vol_score": 1
+},
+"entry": 12930,
+"stop": 11992,
+"target": 13700,
+"res": {}
+},
+{
+"id": "2026-12-17-pm-079370",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "079370",
+"name": "제우스",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 2.1,
+"chg": 9.3,
+"rsi": 59,
+"gc": null,
+"from_bottom": 45,
+"val_x": 2.6,
+"vol_score": 1
+},
+"entry": 12030,
+"stop": 10544,
+"target": 12806,
+"res": {}
+},
+{
+"id": "2026-12-17-pm-240810",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "240810",
+"name": "원익IPS",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 1.4,
+"chg": 7.4,
+"rsi": 53,
+"gc": 0,
+"from_bottom": 26,
+"val_x": 2.2,
+"vol_score": -1
+},
+"entry": 77200,
+"stop": 70355,
+"target": 100242,
+"res": {}
+},
+{
+"id": "2026-12-17-pm-319660",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "319660",
+"name": "피에스케이",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.9,
+"chg": 8.2,
+"rsi": 53,
+"gc": 0,
+"from_bottom": 27,
+"val_x": 1.1,
+"vol_score": -1
+},
+"entry": 92100,
+"stop": 83290,
+"target": 108509,
+"res": {}
+},
+{
+"id": "2026-12-17-pm-052710",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "052710",
+"name": "아모텍",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.7,
+"chg": 6.0,
+"rsi": 53,
+"gc": 0,
+"from_bottom": 37,
+"val_x": 0.7,
+"vol_score": -1
+},
+"entry": 13600,
+"stop": 12586,
+"target": 14337,
+"res": {}
+},
+{
+"id": "2026-12-17-pm-033340",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "033340",
+"name": "좋은사람들",
+"mine": false,
+"kind": [
+"역매공파",
+"5선 전환"
+],
+"feat": {
+"vol_x": 6.6,
+"chg": 12.9,
+"rsi": 64,
+"gc": 9,
+"from_bottom": 100,
+"val_x": 1.7,
+"vol_score": 1
+},
+"entry": 2715,
+"stop": 2228,
+"target": 3263,
+"res": {}
+},
+{
+"id": "2026-12-17-pm-001450",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "001450",
+"name": "현대해상",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 2.8,
+"chg": 14.9,
+"rsi": 70,
+"gc": 8,
+"from_bottom": 44,
+"val_x": 2.0,
+"vol_score": 1
+},
+"entry": 44650,
+"stop": 36360,
+"target": 54700,
+"res": {}
+},
+{
+"id": "2026-12-17-pm-0007C0",
+"asof": "2026-12-17",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-17T14:19+09:00",
+"code": "0007C0",
+"name": "아크릴",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 2.0,
+"chg": 4.4,
+"rsi": 65,
+"gc": null,
+"from_bottom": 58,
+"val_x": 0.6,
+"vol_score": 1
+},
+"entry": 15600,
+"stop": 14030,
+"target": 18740,
+"res": {}
 }
 ]
 }
