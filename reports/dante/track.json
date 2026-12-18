@@ -17998,6 +17998,319 @@
 "stop": 11170,
 "target": 12854,
 "res": {}
+},
+{
+"id": "2026-12-18-pm-388050",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "388050",
+"name": "지투파워",
+"mine": false,
+"kind": [
+"256",
+"5선 전환"
+],
+"feat": {
+"vol_x": 2.7,
+"chg": 5.7,
+"rsi": 62,
+"gc": null,
+"from_bottom": 47,
+"val_x": 13.5,
+"vol_score": 1
+},
+"entry": 8360,
+"stop": 7949,
+"target": 9406,
+"res": {}
+},
+{
+"id": "2026-12-18-pm-012210",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "012210",
+"name": "삼미금속",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 20.4,
+"chg": 15.8,
+"rsi": 65,
+"gc": null,
+"from_bottom": 53,
+"val_x": 5.4,
+"vol_score": 0
+},
+"entry": 8430,
+"stop": 6795,
+"target": 10508,
+"res": {}
+},
+{
+"id": "2026-12-18-pm-046120",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "046120",
+"name": "오르비텍",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 6.8,
+"chg": 28.7,
+"rsi": 73,
+"gc": null,
+"from_bottom": 89,
+"val_x": 23.8,
+"vol_score": 1
+},
+"entry": 4780,
+"stop": 3413,
+"target": 6255,
+"res": {}
+},
+{
+"id": "2026-12-18-pm-389020",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "389020",
+"name": "자람테크놀로지",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 11.4,
+"chg": 10.8,
+"rsi": 65,
+"gc": null,
+"from_bottom": 48,
+"val_x": 24.4,
+"vol_score": 0
+},
+"entry": 12720,
+"stop": 10784,
+"target": 15778,
+"res": {}
+},
+{
+"id": "2026-12-18-pm-009240",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "009240",
+"name": "한샘",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 5.6,
+"chg": 10.3,
+"rsi": 62,
+"gc": 0,
+"from_bottom": 25,
+"val_x": 3.0,
+"vol_score": 1
+},
+"entry": 34800,
+"stop": 30240,
+"target": 36987,
+"res": {}
+},
+{
+"id": "2026-12-18-pm-017960",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "017960",
+"name": "한국카본",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 3.5,
+"chg": 6.4,
+"rsi": 50,
+"gc": 0,
+"from_bottom": 18,
+"val_x": 4.2,
+"vol_score": 1
+},
+"entry": 13710,
+"stop": 13110,
+"target": 18910,
+"res": {}
+},
+{
+"id": "2026-12-18-pm-183300",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "183300",
+"name": "코미코",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 2.2,
+"chg": 2.7,
+"rsi": 50,
+"gc": 0,
+"from_bottom": 25,
+"val_x": 0.5,
+"vol_score": 1
+},
+"entry": 17510,
+"stop": 16308,
+"target": 19415,
+"res": {}
+},
+{
+"id": "2026-12-18-pm-493280",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "493280",
+"name": "아이엠바이오로직스",
+"mine": false,
+"kind": [
+"오돌이"
+],
+"feat": {
+"vol_x": 1.5,
+"chg": 10.9,
+"rsi": 55,
+"gc": null,
+"from_bottom": 54,
+"val_x": 1.7,
+"vol_score": 1
+},
+"entry": 15970,
+"stop": 14440,
+"target": 18040,
+"res": {}
+},
+{
+"id": "2026-12-18-pm-085910",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "085910",
+"name": "네오티스",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 1.0,
+"chg": 0.8,
+"rsi": 50,
+"gc": 0,
+"from_bottom": 28,
+"val_x": 0.5,
+"vol_score": -1
+},
+"entry": 11920,
+"stop": 10477,
+"target": 13879,
+"res": {}
+},
+{
+"id": "2026-12-18-pm-196170",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "196170",
+"name": "알테오젠",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.7,
+"chg": 3.9,
+"rsi": 50,
+"gc": 0,
+"from_bottom": 21,
+"val_x": 1.8,
+"vol_score": -1
+},
+"entry": 184700,
+"stop": 179850,
+"target": 235613,
+"res": {}
+},
+{
+"id": "2026-12-18-pm-440110",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "440110",
+"name": "파두",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.8,
+"chg": 0.3,
+"rsi": 49,
+"gc": 0,
+"from_bottom": 37,
+"val_x": 0.8,
+"vol_score": -1
+},
+"entry": 33750,
+"stop": 31290,
+"target": 45336,
+"res": {}
+},
+{
+"id": "2026-12-18-pm-460930",
+"asof": "2026-12-18",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-18T14:18+09:00",
+"code": "460930",
+"name": "현대힘스",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 1.1,
+"chg": 0.8,
+"rsi": 62,
+"gc": null,
+"from_bottom": 31,
+"val_x": 0.9,
+"vol_score": -1
+},
+"entry": 10720,
+"stop": 10422,
+"target": 11851,
+"res": {}
 }
 ]
 }
