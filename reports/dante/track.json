@@ -18733,6 +18733,357 @@
 "stop": 10778,
 "target": 15777,
 "res": {}
+},
+{
+"id": "2026-12-21-pm-439580",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "439580",
+"name": "블루엠텍",
+"mine": true,
+"kind": [
+"256",
+"5선 전환"
+],
+"feat": {
+"vol_x": 18.0,
+"chg": 23.3,
+"rsi": 67,
+"gc": 0,
+"from_bottom": 38,
+"val_x": 47.9,
+"vol_score": 0
+},
+"entry": 2170,
+"stop": 1840,
+"target": 2605,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-950200",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "950200",
+"name": "소마젠",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"256",
+"5선 전환"
+],
+"feat": {
+"vol_x": 5.4,
+"chg": 29.6,
+"rsi": 74,
+"gc": 2,
+"from_bottom": 50,
+"val_x": 5.3,
+"vol_score": 1
+},
+"entry": 3415,
+"stop": 3126,
+"target": 4014,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-005380",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "005380",
+"name": "현대차",
+"mine": false,
+"kind": [
+"256",
+"5선 전환"
+],
+"feat": {
+"vol_x": 3.3,
+"chg": 12.6,
+"rsi": 67,
+"gc": 0,
+"from_bottom": 28,
+"val_x": 2.8,
+"vol_score": 1
+},
+"entry": 309000,
+"stop": 272950,
+"target": 341246,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-223250",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "223250",
+"name": "드림씨아이에스",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"112·224",
+"지분",
+"오돌이"
+],
+"feat": {
+"vol_x": 8.3,
+"chg": 22.4,
+"rsi": 66,
+"gc": null,
+"from_bottom": 56,
+"val_x": 31.7,
+"vol_score": 1
+},
+"entry": 4365,
+"stop": 4296,
+"target": 4610,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-004770",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "004770",
+"name": "써니전자",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 32.6,
+"chg": 15.0,
+"rsi": 72,
+"gc": null,
+"from_bottom": 32,
+"val_x": 138.7,
+"vol_score": 0
+},
+"entry": 1625,
+"stop": 1403,
+"target": 2236,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-376270",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "376270",
+"name": "HEM파마",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 14.3,
+"chg": 21.1,
+"rsi": 67,
+"gc": null,
+"from_bottom": 56,
+"val_x": 44.1,
+"vol_score": 0
+},
+"entry": 31000,
+"stop": 26878,
+"target": 32873,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-039860",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "039860",
+"name": "나노엔텍",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"112·224",
+"오돌이"
+],
+"feat": {
+"vol_x": 8.0,
+"chg": 8.1,
+"rsi": 66,
+"gc": null,
+"from_bottom": 35,
+"val_x": 14.5,
+"vol_score": 1
+},
+"entry": 4795,
+"stop": 4661,
+"target": 5200,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-002870",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "002870",
+"name": "신풍",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"256"
+],
+"feat": {
+"vol_x": 60.6,
+"chg": 14.0,
+"rsi": 72,
+"gc": 1,
+"from_bottom": 24,
+"val_x": 24.6,
+"vol_score": 0
+},
+"entry": 1116,
+"stop": 1055,
+"target": 1230,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-064550",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "064550",
+"name": "바이오니아",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 3.3,
+"chg": 12.1,
+"rsi": 60,
+"gc": null,
+"from_bottom": 33,
+"val_x": 8.2,
+"vol_score": 1
+},
+"entry": 7760,
+"stop": 7210,
+"target": 9019,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-041920",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "041920",
+"name": "메디아나",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 8.8,
+"chg": 12.2,
+"rsi": 60,
+"gc": 0,
+"from_bottom": 28,
+"val_x": 9.9,
+"vol_score": 1
+},
+"entry": 7890,
+"stop": 7146,
+"target": 8424,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-215200",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "215200",
+"name": "메가스터디교육",
+"mine": false,
+"kind": [
+"112·224",
+"오돌이"
+],
+"feat": {
+"vol_x": 1.6,
+"chg": 5.2,
+"rsi": 56,
+"gc": null,
+"from_bottom": 21,
+"val_x": 2.3,
+"vol_score": -1
+},
+"entry": 41750,
+"stop": 39800,
+"target": 44000,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-033230",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "033230",
+"name": "인성정보",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 35.0,
+"chg": 25.4,
+"rsi": 73,
+"gc": 5,
+"from_bottom": 48,
+"val_x": 38.3,
+"vol_score": 0
+},
+"entry": 1160,
+"stop": 891,
+"target": 1257,
+"res": {}
+},
+{
+"id": "2026-12-21-pm-307950",
+"asof": "2026-12-21",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-21T14:19+09:00",
+"code": "307950",
+"name": "현대오토에버",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"112·224",
+"오돌이"
+],
+"feat": {
+"vol_x": 2.3,
+"chg": 12.8,
+"rsi": 69,
+"gc": null,
+"from_bottom": 85,
+"val_x": 3.5,
+"vol_score": 2
+},
+"entry": 471500,
+"stop": 441790,
+"target": 559000,
+"res": {}
 }
 ]
 }
