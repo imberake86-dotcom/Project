@@ -18349,7 +18349,7 @@
 },
 "2": {
 "d": "2026-12-21",
-"ret": 8.08,
+"ret": 7.92,
 "exit": ""
 }
 }
@@ -18621,7 +18621,7 @@
 "res": {
 "1": {
 "d": "2026-12-21",
-"ret": -2.01,
+"ret": -2.16,
 "exit": ""
 }
 }
@@ -19575,6 +19575,322 @@
 "entry": 1629,
 "stop": 1403,
 "target": 2236,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-000910",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "000910",
+"name": "유니온",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 17.5,
+"chg": 8.5,
+"rsi": 69,
+"gc": null,
+"from_bottom": 32,
+"val_x": 19.6,
+"vol_score": 0
+},
+"entry": 2685,
+"stop": 2374,
+"target": 3280,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-006040",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "006040",
+"name": "동원산업",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"오돌이"
+],
+"feat": {
+"vol_x": 2.4,
+"chg": 7.8,
+"rsi": 68,
+"gc": null,
+"from_bottom": 26,
+"val_x": 5.4,
+"vol_score": 2
+},
+"entry": 37950,
+"stop": 36573,
+"target": 39150,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-038540",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "038540",
+"name": "상상인",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 57.9,
+"chg": 6.8,
+"rsi": 66,
+"gc": null,
+"from_bottom": 15,
+"val_x": 141.9,
+"vol_score": 0
+},
+"entry": 2035,
+"stop": 1910,
+"target": 2138,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-083650",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "083650",
+"name": "비에이치아이",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 2.2,
+"chg": 6.3,
+"rsi": 65,
+"gc": null,
+"from_bottom": 41,
+"val_x": 2.6,
+"vol_score": 1
+},
+"entry": 44400,
+"stop": 38342,
+"target": 48350,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-087010",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "087010",
+"name": "펩트론",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 1.1,
+"chg": 13.1,
+"rsi": 63,
+"gc": 0,
+"from_bottom": 75,
+"val_x": 1.8,
+"vol_score": -1
+},
+"entry": 104400,
+"stop": 85775,
+"target": 122271,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-211270",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "211270",
+"name": "AP위성",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"112·224",
+"지분"
+],
+"feat": {
+"vol_x": 8.6,
+"chg": 15.8,
+"rsi": 69,
+"gc": null,
+"from_bottom": 82,
+"val_x": 30.6,
+"vol_score": 1
+},
+"entry": 12170,
+"stop": 12128,
+"target": 12254,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-041830",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "041830",
+"name": "인바디",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 1.5,
+"chg": 4.2,
+"rsi": 58,
+"gc": null,
+"from_bottom": 24,
+"val_x": 1.4,
+"vol_score": -1
+},
+"entry": 47250,
+"stop": 45418,
+"target": 51644,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-451250",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "451250",
+"name": "삐아",
+"mine": false,
+"kind": [
+"112·224"
+],
+"feat": {
+"vol_x": 5.1,
+"chg": 5.3,
+"rsi": 58,
+"gc": null,
+"from_bottom": 47,
+"val_x": 85.8,
+"vol_score": 1
+},
+"entry": 8090,
+"stop": 7250,
+"target": 8410,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-005830",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "005830",
+"name": "DB손해보험",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.3,
+"chg": 1.5,
+"rsi": 54,
+"gc": 0,
+"from_bottom": 17,
+"val_x": 0.6,
+"vol_score": -1
+},
+"entry": 170400,
+"stop": 165075,
+"target": 182208,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-452430",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "452430",
+"name": "사피엔반도체",
+"mine": false,
+"kind": [
+"밥그릇 3번",
+"지분"
+],
+"feat": {
+"vol_x": 2.8,
+"chg": 15.1,
+"rsi": 65,
+"gc": 0,
+"from_bottom": 85,
+"val_x": 2.7,
+"vol_score": 1
+},
+"entry": 33500,
+"stop": 32718,
+"target": 34851,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-002020",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "002020",
+"name": "코오롱",
+"mine": false,
+"kind": [
+"역매공파"
+],
+"feat": {
+"vol_x": 1.5,
+"chg": 5.8,
+"rsi": 57,
+"gc": null,
+"from_bottom": 28,
+"val_x": 2.1,
+"vol_score": -1
+},
+"entry": 21900,
+"stop": 20645,
+"target": 23490,
+"res": {}
+},
+{
+"id": "2026-12-22-pm-298020",
+"asof": "2026-12-22",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-22T14:18+09:00",
+"code": "298020",
+"name": "효성티앤씨",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 1.9,
+"chg": 5.1,
+"rsi": 56,
+"gc": 7,
+"from_bottom": 20,
+"val_x": 2.4,
+"vol_score": -1
+},
+"entry": 280000,
+"stop": 266150,
+"target": 295540,
 "res": {}
 }
 ]
