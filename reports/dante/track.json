@@ -19765,7 +19765,7 @@
 "res": {
 "1": {
 "d": "2026-12-22",
-"ret": -0.1,
+"ret": 0.2,
 "exit": ""
 }
 }
@@ -20339,6 +20339,320 @@
 "entry": 2870,
 "stop": 2383,
 "target": 3280,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-048430",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "048430",
+"name": "유라테크",
+"mine": false,
+"kind": [
+"256",
+"5선 전환"
+],
+"feat": {
+"vol_x": 112.1,
+"chg": 10.2,
+"rsi": 74,
+"gc": 7,
+"from_bottom": 24,
+"val_x": 184.5,
+"vol_score": 0
+},
+"entry": 5740,
+"stop": 5215,
+"target": 6454,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-114190",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "114190",
+"name": "강원에너지",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 18.8,
+"chg": 15.5,
+"rsi": 64,
+"gc": null,
+"from_bottom": 35,
+"val_x": 23.9,
+"vol_score": 0
+},
+"entry": 8110,
+"stop": 7135,
+"target": 10150,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-011230",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "011230",
+"name": "삼화전자",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 51.8,
+"chg": 25.0,
+"rsi": 72,
+"gc": null,
+"from_bottom": 52,
+"val_x": 99.4,
+"vol_score": 0
+},
+"entry": 2345,
+"stop": 1890,
+"target": 2541,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-229640",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "229640",
+"name": "LS에코에너지",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 9.7,
+"chg": 30.6,
+"rsi": 68,
+"gc": null,
+"from_bottom": 60,
+"val_x": 19.3,
+"vol_score": 1
+},
+"entry": 51400,
+"stop": 40662,
+"target": 61349,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-009970",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "009970",
+"name": "영원무역홀딩스",
+"mine": false,
+"kind": [
+"역매공파",
+"5선 전환"
+],
+"feat": {
+"vol_x": 1.1,
+"chg": 6.6,
+"rsi": 64,
+"gc": 0,
+"from_bottom": 23,
+"val_x": 1.2,
+"vol_score": -1
+},
+"entry": 185200,
+"stop": 169463,
+"target": 203688,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-130660",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "130660",
+"name": "한전산업",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 3.6,
+"chg": 5.5,
+"rsi": 59,
+"gc": null,
+"from_bottom": 22,
+"val_x": 4.1,
+"vol_score": 1
+},
+"entry": 10130,
+"stop": 9566,
+"target": 10806,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-100840",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "100840",
+"name": "SNT에너지",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 2.2,
+"chg": 6.3,
+"rsi": 60,
+"gc": null,
+"from_bottom": 35,
+"val_x": 3.1,
+"vol_score": 1
+},
+"entry": 28650,
+"stop": 26718,
+"target": 36276,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-034020",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "034020",
+"name": "두산에너빌리티",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 2.2,
+"chg": 7.9,
+"rsi": 63,
+"gc": null,
+"from_bottom": 46,
+"val_x": 2.7,
+"vol_score": 1
+},
+"entry": 56200,
+"stop": 49385,
+"target": 65818,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-000720",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "000720",
+"name": "현대건설",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 2.1,
+"chg": 9.1,
+"rsi": 64,
+"gc": null,
+"from_bottom": 42,
+"val_x": 3.1,
+"vol_score": 1
+},
+"entry": 91500,
+"stop": 79315,
+"target": 99150,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-105840",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "105840",
+"name": "우진",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 2.6,
+"chg": 4.1,
+"rsi": 62,
+"gc": null,
+"from_bottom": 35,
+"val_x": 2.2,
+"vol_score": 1
+},
+"entry": 10190,
+"stop": 9280,
+"target": 11720,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-347850",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "347850",
+"name": "디앤디파마텍",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.5,
+"chg": 2.0,
+"rsi": 55,
+"gc": 0,
+"from_bottom": 39,
+"val_x": 1.0,
+"vol_score": -1
+},
+"entry": 40850,
+"stop": 39398,
+"target": 46719,
+"res": {}
+},
+{
+"id": "2026-12-23-pm-071320",
+"asof": "2026-12-23",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-23T14:19+09:00",
+"code": "071320",
+"name": "지역난방공사",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.6,
+"chg": 2.4,
+"rsi": 58,
+"gc": 0,
+"from_bottom": 12,
+"val_x": 1.9,
+"vol_score": -1
+},
+"entry": 68400,
+"stop": 66045,
+"target": 70605,
 "res": {}
 }
 ]
