@@ -21162,6 +21162,344 @@
 "stop": 3494,
 "target": 4085,
 "res": {}
+},
+{
+"id": "2026-12-24-pm-090460",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "090460",
+"name": "비에이치",
+"mine": true,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 21.8,
+"chg": 18.9,
+"rsi": 70,
+"gc": null,
+"from_bottom": 55,
+"val_x": 23.3,
+"vol_score": 0
+},
+"entry": 20050,
+"stop": 16580,
+"target": 20898,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-347860",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "347860",
+"name": "알체라",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 7.9,
+"chg": 17.3,
+"rsi": 63,
+"gc": null,
+"from_bottom": 44,
+"val_x": 28.8,
+"vol_score": 1
+},
+"entry": 1431,
+"stop": 1262,
+"target": 1624,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-098070",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "098070",
+"name": "한텍",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 7.7,
+"chg": 10.7,
+"rsi": 68,
+"gc": null,
+"from_bottom": 48,
+"val_x": 2.8,
+"vol_score": 1
+},
+"entry": 18520,
+"stop": 15330,
+"target": 20656,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-002780",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "002780",
+"name": "진흥기업",
+"mine": false,
+"kind": [
+"256"
+],
+"feat": {
+"vol_x": 19.2,
+"chg": 18.6,
+"rsi": 77,
+"gc": 1,
+"from_bottom": 42,
+"val_x": 2.7,
+"vol_score": 0
+},
+"entry": 6580,
+"stop": 5225,
+"target": 7904,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-290550",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "290550",
+"name": "디케이티",
+"mine": false,
+"kind": [
+"오돌이"
+],
+"feat": {
+"vol_x": 1.1,
+"chg": 9.5,
+"rsi": 51,
+"gc": null,
+"from_bottom": 67,
+"val_x": 1.6,
+"vol_score": 0
+},
+"entry": 29950,
+"stop": 26950,
+"target": 38250,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-000810",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "000810",
+"name": "삼성화재",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.4,
+"chg": 0.2,
+"rsi": 60,
+"gc": 3,
+"from_bottom": 26,
+"val_x": 0.5,
+"vol_score": -1
+},
+"entry": 598000,
+"stop": 580292,
+"target": 621438,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-009900",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "009900",
+"name": "명신산업",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.4,
+"chg": 0.4,
+"rsi": 59,
+"gc": null,
+"from_bottom": 36,
+"val_x": 1.1,
+"vol_score": -1
+},
+"entry": 7570,
+"stop": 7468,
+"target": 8584,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-087010",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "087010",
+"name": "펩트론",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.7,
+"chg": 4.1,
+"rsi": 63,
+"gc": 2,
+"from_bottom": 77,
+"val_x": 0.9,
+"vol_score": -1
+},
+"entry": 105200,
+"stop": 93850,
+"target": 122129,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-289080",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "289080",
+"name": "SV인베스트먼트",
+"mine": false,
+"kind": [
+"오돌이"
+],
+"feat": {
+"vol_x": 1.0,
+"chg": 3.7,
+"rsi": 58,
+"gc": null,
+"from_bottom": 67,
+"val_x": 3.5,
+"vol_score": 1
+},
+"entry": 2825,
+"stop": 2730,
+"target": 2958,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-009240",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "009240",
+"name": "한샘",
+"mine": false,
+"kind": [
+"5선 전환"
+],
+"feat": {
+"vol_x": 0.5,
+"chg": 0.1,
+"rsi": 71,
+"gc": 4,
+"from_bottom": 35,
+"val_x": 0.6,
+"vol_score": -1
+},
+"entry": 37600,
+"stop": 35640,
+"target": 39299,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-454910",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "454910",
+"name": "두산로보틱스",
+"mine": false,
+"kind": [
+"역매공파"
+],
+"feat": {
+"vol_x": 0.5,
+"chg": -0.2,
+"rsi": 53,
+"gc": null,
+"from_bottom": 28,
+"val_x": 1.2,
+"vol_score": 0
+},
+"entry": 57900,
+"stop": 57274,
+"target": 62850,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-048410",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "048410",
+"name": "현대바이오",
+"mine": false,
+"kind": [
+"역매공파"
+],
+"feat": {
+"vol_x": 0.5,
+"chg": -1.9,
+"rsi": 53,
+"gc": null,
+"from_bottom": 34,
+"val_x": 0.3,
+"vol_score": 0
+},
+"entry": 6700,
+"stop": 6349,
+"target": 8720,
+"res": {}
+},
+{
+"id": "2026-12-24-pm-460930",
+"asof": "2026-12-24",
+"mode": "pm",
+"intraday": true,
+"generated": "2026-12-24T14:19+09:00",
+"code": "460930",
+"name": "현대힘스",
+"mine": false,
+"kind": [
+"역매공파"
+],
+"feat": {
+"vol_x": 0.2,
+"chg": -0.2,
+"rsi": 53,
+"gc": null,
+"from_bottom": 26,
+"val_x": 0.5,
+"vol_score": 0
+},
+"entry": 10310,
+"stop": 10259,
+"target": 11827,
+"res": {}
 }
 ]
 }
